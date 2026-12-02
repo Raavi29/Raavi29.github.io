@@ -15,7 +15,7 @@ Three laptops and a router share one Cisco 2960 switch on `192.168.10.0/24`. The
 - Fa0/3: Laptop1, 192.168.10.2, MAC 2:2:2
 - Fa0/4: Laptop2, 192.168.10.4, MAC 4:4:4
 
-![Lab topology sketched on the class whiteboard, with the CAM table on the right](posts/images/arp-topology-board.jpg)
+![The lab topology in Cisco Packet Tracer. Laptop3, on the router's second interface, is a separate network](posts/images/arp-topology-packet-tracer.jpg)
 
 The router's DHCP pool:
 
@@ -53,8 +53,6 @@ The switch only knows about devices that have sent something. That matters later
 
 Laptop1 caches the answer so it does not have to ask again.
 
-![ARP request and reply, with the laptop's ARP table, on the class whiteboard](posts/images/arp-request-reply-board.jpg)
-
 ## The flaw: ARP believes anyone
 
 ARP has no authentication. A host accepts a reply from anyone who claims an IP, and most hosts accept replies they never asked for.
@@ -63,7 +61,7 @@ Suppose the device on Fa0/4 (MAC 4:4:4) is hostile. When Laptop1 asks who has 10
 
 Every frame Laptop1 sends to "the gateway" now reaches the attacker. If the attacker poisons the router too and forwards the traffic on, the victim notices nothing. That is a man-in-the-middle position, where the attacker can read, log or change the traffic.
 
-![The attack on the whiteboard: the gateway entry crossed out and replaced with the attacker's MAC](posts/images/arp-spoofing-board.jpg)
+![ARP spoofing on the lab network: a forged reply poisons Laptop1's cache, and its gateway traffic passes through the attacker](posts/images/arp-spoofing-diagram.png)
 
 One unauthenticated protocol sits under everything else on the LAN, so encryption higher up the stack is what protects the content once ARP has been fooled.
 
@@ -110,4 +108,4 @@ I will add to this note as the rest of the week's sessions happen.
 
 The useful habit from this week was not a command. It was asking, for each protocol, what record it leaves and where. Next I want to run ARP spoofing myself in an isolated Host-only lab and capture the real `arp -a` and Wireshark evidence, and to practise the same question on the host side with a small Windows compromise investigation.
 
-*Lab environment: Cisco Packet Tracer 8.1.1, HCLTech Cyber Security specialisation, Semester 3. Whiteboard images are from the class session.*
+*Lab environment: Cisco Packet Tracer 8.1.1, HCLTech Cyber Security specialisation, Semester 3. The attack diagram is my redrawing of the whiteboard demo.*
