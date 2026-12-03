@@ -3,14 +3,14 @@
     "slug": "arp-spoofing-what-it-leaves-behind",
     "title": "ARP spoofing: what the attack leaves behind",
     "date": "2026-12-02",
-    "summary": "Notes from my HCLTech networks and OS training week, read as an investigator: how ARP spoofing works on a switched LAN, and which tables hold the evidence.",
+    "summary": "Notes from my HCLTech networks and OS training week, read as an investigator: ARP spoofing and rogue DHCP on a switched LAN, the tables that hold the evidence, and the switch defences that stop them.",
     "tags": [
       "network-forensics",
       "arp-spoofing",
       "dfir",
       "training"
     ],
-    "minutes": 6
+    "minutes": 10
   },
   {
     "slug": "nids-isolation-forest-real-traffic",

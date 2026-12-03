@@ -1,8 +1,8 @@
 # ARP spoofing: what the attack leaves behind
 
-This week I am in HCLTech's one-week training on networks and operating systems, part of my Cyber Security specialisation. The first two days were networking: IP addressing, NAT, DHCP, DNS, switching and ARP. Day 3 moved to virtualisation and Windows Server. Most of it is groundwork, but the ARP session ended with an attack on a protocol that every LAN depends on, and I wanted to read it the way an investigator would.
+This week I am in HCLTech's one-week training on networks and operating systems, part of my Cyber Security specialisation. The first two days were networking: IP addressing, NAT, DHCP, DNS, switching and ARP. Days 3 and 4 moved to virtualisation, Windows Server and the firewall, then back to the switch for router passwords, port security and DHCP snooping. Most of it is groundwork, but the ARP session ended with an attack on a protocol that every LAN depends on, and I wanted to read it the way an investigator would.
 
-The attack was demonstrated on the whiteboard in class. I did not run it. The labs I did were the switch MAC table, the router as a DHCP server, and the topology below, in Cisco Packet Tracer 8.1.1. The evidence and defence sections are my own reading, not class material.
+The ARP spoofing attack was demonstrated on the whiteboard in class. I did not run it. The labs I did were the switch MAC table, the router as a DHCP server, and the topology below, in Cisco Packet Tracer 8.1.1. The rogue DHCP, DHCP snooping, password and firewall material was demonstrated on the instructor's screen. The forensic reading of all of it is my own.
 
 It stood out to me how little the attacker needs here: no exploit and no malware, only a reply that nobody checks.
 
@@ -86,26 +86,57 @@ A gateway should never share a MAC with a workstation. The ARP cache is volatile
 
 Together these give a timeline: when the cache changed, which port the poisoned MAC is on, and which address that MAC should have had.
 
+## The quieter MITM: a rogue DHCP server
+
+ARP poisoning is not the only way to become someone's gateway. On day 4 the class lab showed a quieter route: hand out the wrong gateway in the first place.
+
+The setup was one switch with two routers on it. The real DHCP server sat on Fa0/2 and gave out `192.168.10.1` as the gateway. A second router, named `Fake_dhcp`, sat on Fa0/3 with its own pool, which gave out itself (`192.168.10.254`) as both gateway and DNS server.
+
+![Rogue DHCP lab, redrawn: Laptop0 took its lease from the fake server, Laptop1 from the real one](posts/images/rogue-dhcp-diagram.png)
+
+A DHCP client broadcasts a Discover, takes the first Offer it hears, and never checks who sent it. In the lab, Laptop0 got `192.168.10.2` with gateway and DNS `.254` from the fake server, while Laptop1 got its lease and the `.1` gateway from the real one. Laptop0 now sends all its off-subnet traffic and every DNS lookup to the attacker, with no ARP tricks at all.
+
+To me this is the more worrying of the two. ARP spoofing has to keep sending replies, which makes noise on the wire. A rogue lease happens once, when the client joins, and after that everything looks normal.
+
+**Where the evidence is:**
+
+- **On the client:** `ipconfig /all`. The sign is a default gateway or DNS server that does not match the network's real one (here `.254` instead of `.1`). The **DHCP Server** field names who issued the lease.
+- **On the switch:** with snooping on, `show ip dhcp snooping binding` records which MAC got which IP, on which port and VLAN. That is a ready-made lease-to-port map.
+- **On the real DHCP server:** missing leases. If a client is online with an address the real server never issued, someone else issued it. A Windows DHCP server keeps a daily audit log at `C:\Windows\System32\dhcp\DhcpSrvLog-<Day>.log`.
+- **On the wire:** two different Offers for the same Discover is the clearest sign (Wireshark filter `dhcp`, or `bootp` in older versions).
+
 ## How networks defend against it
 
-The defences rely on the same tables:
+These defences live on the switch, which is also why the switch is one of the first places to look.
 
-- **DHCP snooping** builds a trusted record of which IP and MAC belong on which switch port.
-- **Dynamic ARP Inspection** checks each ARP reply against that record and drops the ones that do not match, so "10.1 is at 4:4:4" never reaches Laptop1.
-- **Port security** limits which MACs a port accepts.
+- **DHCP snooping** splits switch ports into trusted (where the real DHCP server is) and untrusted (everything else). Server messages, the Offer and the Ack, arriving on an untrusted port are dropped. In the class lab, turning snooping on before trusting any port made every client fall back to APIPA (`169.254.x.x`), an odd but convincing proof that the switch was now filtering offers. Trusting only the real server's port brought the correct leases back. One snag: clients then hung on "Requesting IP address", because the switch inserts DHCP option 82 and the router rejected it. `no ip dhcp snooping information option` fixed it.
+- **Dynamic ARP Inspection** builds on the snooping binding table. It checks every ARP reply against it, so "10.1 is at 4:4:4" is dropped before it reaches Laptop1.
+- **Port security** limits how many MAC addresses a port can learn. That defeats MAC flooding, where a tool such as `macof` fills the CAM table with fake MACs until the switch floods every frame like a hub and sniffing works again. A violation can shut the port down (err-disabled), which leaves a log entry behind.
+- **PortFast with BPDU Guard** on access ports. If someone plugs a switch into a desk port, the port shuts down instead of joining, or looping, the spanning tree.
 - **Static ARP entries** for critical hosts such as the gateway.
 
-## Day 3: from the network to the host
+## The rest of the week, briefly
 
-Day 3 covered Type 1 and Type 2 hypervisors, VirtualBox's Bridged, NAT and Host-only modes, and Windows Server roles (AD DS, DHCP and DNS). Two things I noted with DFIR in mind:
+The other sessions moved from the wire to the hosts and devices themselves. A few things I noted with DFIR in mind:
 
-- Host-only networking is the setting my own malware analysis lab already uses: the VMs reach each other and the host, and nothing reaches the internet.
-- Domain controllers keep the Security logs for domain logons (event IDs 4624 and 4625, and 4768 and 4769 for Kerberos), which makes them an early stop after a compromise.
+- **TTL is a free OS fingerprint.** Each router hop lowers TTL by one, and operating systems start from different values: Cisco IOS 255, Windows 128, Linux 64. A ping reply with TTL 124 most likely came from a Windows host four hops away. That helps an attacker doing recon, and it helps an investigator trying to identify an unknown host.
+- **"Encrypted" router passwords often are not.** `enable password` is stored in plain text in the running config. `service password-encryption` only turns it into type 7, which is reversible encoding, not a hash. If a router config turns up in an investigation, any type 7 secret in it should be treated as exposed. `enable secret` stores a real hash instead.
 
-I will add to this note as the rest of the week's sessions happen.
+![show running-config after service password-encryption: the enable password is now type 7](posts/images/cisco-type7-show-run.jpg)
+
+- **Firewall state is evidence.** On the class PC's Windows Defender Firewall console, the active profile (Public) was switched off. A responder would write that down as a finding straight away. Changes are logged in the `Windows Firewall With Advanced Security/Firewall` event log, with event 2003 when a profile setting changes, plus events for rules being added or deleted (the exact IDs differ between Windows versions).
+
+![Windows Defender Firewall overview: the Public profile is active and off](posts/images/windows-firewall-profiles.jpg)
+
+- **Domain controllers** (AD DS was set up in the Windows Server demo) hold the Security logs for domain logons: event IDs 4624 and 4625, plus 4768 and 4769 for Kerberos.
+- **Host-only networking** in VirtualBox is the setting my own malware analysis lab already uses: the VMs reach each other and the host, and nothing reaches the internet.
+
+What connects these is that each one is a setting somebody can change, and the change itself is the evidence.
+
+I will add to this note if the last sessions of the week add anything.
 
 ## What I am taking away
 
-The useful habit from this week was not a command. It was asking, for each protocol, what record it leaves and where. Next I want to run ARP spoofing myself in an isolated Host-only lab and capture the real `arp -a` and Wireshark evidence, and to practise the same question on the host side with a small Windows compromise investigation.
+The useful habit from this week was not a command. It was asking, for each protocol, what record it leaves and where. Next I am turning the class labs into small projects of my own, starting with a Windows host-compromise investigation that puts the same question to the host side. Running ARP spoofing and a rogue DHCP server myself in an isolated Host-only lab, with real `arp -a` and Wireshark evidence, is on that list too.
 
-*Lab environment: Cisco Packet Tracer 8.1.1, HCLTech Cyber Security specialisation, Semester 3. The attack diagram is my redrawing of the whiteboard demo.*
+*Lab environment: Cisco Packet Tracer 8.1.1, Oracle VirtualBox and Windows Server, HCLTech Cyber Security specialisation, Semester 3. The ARP spoofing and rogue DHCP diagrams are my redrawings of the class demos.*
