@@ -39,24 +39,26 @@
   {
     "slug": "tropic01-secure-element-analysis",
     "title": "Testing a secure element against its datasheet: TROPIC01",
-    "date": "2026-11-27",
-    "summary": "An independent analysis of the TROPIC01 USB devkit at IIT Bhilai: 62 findings and a conformance test suite from the software phase, with the hardware phase still ahead.",
+    "date": "2026-12-04",
+    "summary": "An IIT Bhilai analysis of the TROPIC01 USB devkit, read as a forensic examiner: Mac-and-Destroy as evidence destruction, a conformance suite that mostly caught tool bugs, and 62 findings from the software phase.",
     "tags": [
       "hardware",
-      "secure-element"
+      "secure-element",
+      "forensics"
     ],
-    "minutes": 3
+    "minutes": 8
   },
   {
     "slug": "trustoken-industry-project",
-    "title": "TrusToken: security analysis of an industry crypto token",
-    "date": "2026-11-27",
-    "summary": "Scope and status of my TrusToken work at IIT Bhilai. The project belongs to an industry partner, so this note carries no findings.",
+    "title": "TrusToken: when the key never leaves the device (except it does)",
+    "date": "2026-12-04",
+    "summary": "A security analysis of C-DAC's TrusToken USB token at IIT Bhilai. The one architectural flaw that breaks a hardware token's core promise, why replication is most of the work, and why the exploit detail stays private for now.",
     "tags": [
       "hardware",
-      "industry-project"
+      "industry-project",
+      "reverse-engineering"
     ],
-    "minutes": 2
+    "minutes": 6
   },
   {
     "slug": "ransomware-review-ijcaci-2026",
