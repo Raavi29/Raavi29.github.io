@@ -1,6 +1,6 @@
 # ARP spoofing: what the attack leaves behind
 
-This week I am in HCLTech's one-week training on networks and operating systems, part of my Cyber Security specialisation. The first two days were networking: IP addressing, NAT, DHCP, DNS, switching and ARP. Days 3 and 4 moved to virtualisation, Windows Server and the firewall, then back to the switch for router passwords and port security. Most of it is groundwork, but the ARP session ended with an attack on a protocol that every LAN depends on, and I wanted to read it the way an investigator would.
+This week I am in HCLTech's one-week training on networks and operating systems, part of my Cyber Security specialisation. The first two days were networking: IP addressing, NAT, DHCP, DNS, switching and ARP. The later days moved to virtualisation, Windows Server, the firewall, router security, ACLs and VLANs. Most of it is groundwork, but the ARP session ended with an attack on a protocol that every LAN depends on, and I wanted to read it the way an investigator would.
 
 The ARP spoofing attack was demonstrated on the whiteboard in class. I did not run it. The labs I did were the switch MAC table, the router as a DHCP server, and the topology below, in Cisco Packet Tracer 8.1.1. The password and firewall material was demonstrated on the instructor's screen. The forensic reading of all of it is my own.
 
@@ -99,29 +99,15 @@ These defences live on the switch, which is also why the switch is one of the fi
 - **Port security** limits how many MAC addresses a port can learn. That defeats MAC flooding, where a tool such as `macof` fills the CAM table with fake MACs until the switch floods every frame like a hub and sniffing works again. A violation can shut the port down (err-disabled), which leaves a log entry behind.
 - **PortFast with BPDU Guard** on access ports. If someone plugs a switch into a desk port, the port shuts down instead of joining, or looping, the spanning tree.
 - **Static ARP entries** for critical hosts such as the gateway.
+- **VLANs** limit how far ARP spoofing can reach. ARP broadcasts never cross a VLAN boundary, so a poisoner in Sales cannot touch HR.
+- **SSH only on management lines**, so even an attacker in a man-in-the-middle position cannot read the admin password off the wire.
 
-## The rest of the week, briefly
+## The rest of the week
 
-The other sessions moved from the wire to the hosts and devices themselves. A few things I noted with DFIR in mind:
-
-- **TTL is a free OS fingerprint.** Each router hop lowers TTL by one, and operating systems start from different values: Cisco IOS 255, Windows 128, Linux 64. A ping reply with TTL 124 most likely came from a Windows host four hops away. That helps an attacker doing recon, and it helps an investigator trying to identify an unknown host.
-- **"Encrypted" router passwords often are not.** `enable password` is stored in plain text in the running config. `service password-encryption` only turns it into type 7, which is reversible encoding, not a hash. If a router config turns up in an investigation, any type 7 secret in it should be treated as exposed. `enable secret` stores a real hash instead.
-
-![show running-config after service password-encryption: the enable password is now type 7](posts/images/cisco-type7-show-run.jpg)
-
-- **Firewall state is evidence.** On the class PC's Windows Defender Firewall console, the active profile (Public) was switched off. A responder would write that down as a finding straight away. Changes are logged in the `Windows Firewall With Advanced Security/Firewall` event log, with event 2003 when a profile setting changes, plus events for rules being added or deleted (the exact IDs differ between Windows versions).
-
-![Windows Defender Firewall overview: the Public profile is active and off](posts/images/windows-firewall-profiles.jpg)
-
-- **Domain controllers** (AD DS was set up in the Windows Server demo) hold the Security logs for domain logons: event IDs 4624 and 4625, plus 4768 and 4769 for Kerberos.
-- **Host-only networking** in VirtualBox is the setting my own malware analysis lab already uses: the VMs reach each other and the host, and nothing reaches the internet.
-
-What connects these is that each one is a setting somebody can change, and the change itself is the evidence.
-
-I will add to this note if the last sessions of the week add anything.
+The other sessions covered Windows Server, the firewall, router passwords, Wi-Fi, SSH, ACLs and VLANs. I put those in a separate recap: [Five days of networks and OS: what stuck](/post.html?p=hcltech-inos-week-recap).
 
 ## What I am taking away
 
-The useful habit from this week was not a command. It was asking, for each protocol, what record it leaves and where. Next I am turning the class labs into small projects of my own, starting with a Windows host-compromise investigation that puts the same question to the host side. Running ARP spoofing and a rogue DHCP server myself in an isolated Host-only lab, with real `arp -a` and Wireshark evidence, is on that list too.
+The useful habit from this week was not a command. It was asking, for each protocol, what record it leaves and where. Next I am turning the class labs into small projects of my own, starting with a Windows host-compromise investigation that puts the same question to the host side. The first one, an ACL segmentation lab, is [written up here](/post.html?p=hcl-04-acl-network-segmentation). Running ARP spoofing and a rogue DHCP server myself in an isolated Host-only lab, with real `arp -a` and Wireshark evidence, is on that list too.
 
 *Lab environment: Cisco Packet Tracer 8.1.1, Oracle VirtualBox and Windows Server, HCLTech Cyber Security specialisation, Semester 3. The ARP spoofing diagram is my redrawing of the class demo.*
