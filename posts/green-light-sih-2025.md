@@ -18,4 +18,4 @@ With about four hours left, the team's work was falling apart. My mentor asked m
 
 ## Where the code is
 
-The final code is not in a public repository yet.
+The final code is public: [Raavi29/SIH-2025](https://github.com/Raavi29/SIH-2025).

@@ -14,4 +14,4 @@ For Round 2 we built a working prototype in SAP Business Application Studio. The
 
 ## Where it stands
 
-The finale round is over. The repository is private.
+The finale round is over. The code is public: [Raavi29/One-True-Friend](https://github.com/Raavi29/One-True-Friend).

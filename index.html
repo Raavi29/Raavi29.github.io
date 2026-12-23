@@ -303,11 +303,13 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
 
         <article class="card" id="c-guard" data-th="rw">
           <span class="pin"></span><span class="tent" aria-label="Exhibit D">D</span>
-          <span class="stamp live">Early build</span>
+          <span class="stamp live">In build</span>
           <h3>RansomGuard</h3>
-          <p class="who">Solo project / architecture phase</p>
-          <p>A ransomware detector that collects forensic evidence at the moment it fires. A spike in file entropy or a process deleting shadow copies triggers a snapshot of the affected files, the process tree and the network state, with a timestamped evidence chain.</p>
-          <p class="fine">Python, watchdog, psutil, scikit-learn, SQLite, Streamlit. Runs only against synthetic ransomware-like behaviour in a sandbox. No benchmark results yet.</p>
+          <p class="who">Solo project / Linux / second build</p>
+          <p>A ransomware detector that collects forensic evidence at the moment it fires. The first version watches a folder for bursts of changes and packs the event timeline, the affected files and their SHA-256 hashes.</p>
+          <p>The second build traces file writes in the kernel with eBPF, freezes the suspect processes and seals the evidence before it restores anything.</p>
+          <p class="fine">Runs only against synthetic ransomware-like behaviour. Measured in a container so far, so there are no final results yet.</p>
+          <p class="fine"><a href="https://github.com/Raavi29/RansomGuard">Code on GitHub</a> / <a href="post.html?p=ransomguard-architecture">Field note</a></p>
         </article>
 
         <article class="card" id="c-oss" data-th="none">
@@ -357,31 +359,51 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
       <li class="ent ok" style="--i:7"><span class="ts">2026-07</span><span class="stamp">LOGGED</span><span class="tx">IJCACI 2026, ransomware review presented</span></li>
       <li class="ent ok" style="--i:8"><span class="ts">2026-09</span><span class="stamp">LOGGED</span><span class="tx">Arduino Edge AI Bootcamp completed</span></li>
       <li class="ent ok" style="--i:9"><span class="ts">2026-10</span><span class="stamp">LOGGED</span><span class="tx">Cisco Cybersecurity Defense Analyst pathway completed</span></li>
-      <li class="ent run" style="--i:10"><span class="ts">2026-11</span><span class="stamp">OPEN</span><span class="tx">Google Gemini Student Ambassador, semester 2. TROPIC01 hardware analysis, not started. RansomGuard architecture</span></li>
-      <li class="ent todo" style="--i:11"><span class="ts">2026-12</span><span class="stamp">PENDING</span><span class="tx">VLED Lab internship ends on the 31st</span></li>
-      <li class="ent todo" style="--i:12"><span class="ts">2027</span><span class="stamp">PENDING</span><span class="tx">Summer research placement, hardware security and digital forensics</span></li>
+      <li class="ent run" style="--i:10"><span class="ts">2026-11</span><span class="stamp">OPEN</span><span class="tx">Google Gemini Student Ambassador, semester 2. TROPIC01 hardware analysis, not started</span></li>
+      <li class="ent ok" style="--i:11"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">HCLTech networks and operating systems training completed</span></li>
+      <li class="ent ok" style="--i:12"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">SurakshaCheck shortlisted for Round 2, GHCI 2027 Hackathon</span></li>
+      <li class="ent run" style="--i:13"><span class="ts">2026-12</span><span class="stamp">OPEN</span><span class="tx">RansomGuard, second build</span></li>
+      <li class="ent todo" style="--i:14"><span class="ts">2026-12</span><span class="stamp">PENDING</span><span class="tx">VLED Lab internship ends on the 31st</span></li>
+      <li class="ent todo" style="--i:15"><span class="ts">2027-01</span><span class="stamp">PENDING</span><span class="tx">GHCI 2027 Hackathon, Round 2 submission</span></li>
+      <li class="ent todo" style="--i:16"><span class="ts">2027</span><span class="stamp">PENDING</span><span class="tx">Summer research placement, hardware security and digital forensics</span></li>
     </ol>
   </div>
 </section>
 
 <section id="finals">
   <div class="wrap">
-    <div class="sec-head"><h2>Built against a deadline</h2><p class="sec-note">Team projects from three competitions.</p></div>
+    <div class="sec-head"><h2>Built against a deadline</h2><p class="sec-note">Four hackathon projects and one from coursework.</p></div>
     <div class="exh">
-      <article class="card"><span class="tent" aria-label="Exhibit F">F</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit F">F</span>
+        <h3>SurakshaCheck</h3>
+        <div class="res"><b>GHCI 2027 Hackathon, shortlisted for Round 2</b>Solo entry</div>
+        <p>People who are being watched by a partner, an ex or a stranger now ask chatbots how to make their phone safe. SurakshaCheck tests whether the answers are safe to follow in English, Hindi and Hinglish. It marks the risky lines the way a teacher marks homework, then writes a safer answer with Indian helplines.</p>
+        <p class="fine">The prototype runs. The full benchmark has not been run yet, so there are no results to report. The code goes public with the Round 2 submission in January 2027.</p>
+        <p class="fine"><a href="post.html?p=surakshacheck-ghci-2027">Field note</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit G">G</span>
         <h3>Saheli</h3>
         <div class="res"><b>CII Yi Yuva National Grand Finale 2026</b>Team lead</div>
         <p>A WhatsApp-first labour marketplace for homebound women to take contracts from small businesses. Trust scores, UPI payouts and Hindi voice input.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/saheli">Code on GitHub</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit G">G</span>
+      <article class="card"><span class="tent" aria-label="Exhibit H">H</span>
         <h3>GreenLight</h3>
         <div class="res"><b>Smart India Hackathon 2025 national finalist, IIIT Dharwad</b>Primary presenter</div>
         <p>Intelligent traffic optimisation, tested with SUMO simulations on Linux. I presented it to the jury.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/SIH-2025">Code on GitHub</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit H">H</span>
+      <article class="card"><span class="tent" aria-label="Exhibit I">I</span>
         <h3>One True Friend</h3>
         <div class="res"><b>SAP Hackfest North Region 2026, finale round</b>Team lead</div>
         <p>An inclusive workforce intelligence platform, taken to the grand finale round.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/One-True-Friend">Code on GitHub</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit J">J</span>
+        <h3>CyberShield</h3>
+        <div class="res"><b>Advance Java course project, Semester 3</b>Team of three</div>
+        <p>A campus portal for reporting security incidents. Students file reports, an analyst works through them, and every login attempt goes into an audit log. Servlets, JSP, Hibernate, JDBC and MySQL.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/cybershield">Code on GitHub</a></p>
       </article>
     </div>
   </div>
@@ -419,7 +441,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
       <li><a href="https://github.com/Raavi29">GitHub</a></li>
       <li><a href="https://leetcode.com/u/Raavi29/">LeetCode</a></li>
     </ul>
-    <p class="foot">raavi29706@gmail.com / Updated November 2026</p>
+    <p class="foot">raavi29706@gmail.com / Updated December 2026</p>
   </div>
 </footer>
 

@@ -262,11 +262,11 @@ h3 { margin: 0 0 12px; font-family: var(--display); font-weight: 800; font-size:
 
       <article class="panel" data-tilt>
         <span class="ref">U3</span>
-        <span class="chip live">Early build</span>
+        <span class="chip live">In build</span>
         <h3>RansomGuard</h3>
-        <p class="who">Solo project / architecture phase</p>
-        <p>A ransomware detector that collects forensic evidence at the moment it fires. A spike in file entropy or a process deleting shadow copies triggers a snapshot of the affected files, the process tree and the network state, with a timestamped evidence chain.</p>
-        <p class="fine">Python, watchdog, psutil, scikit-learn, SQLite, Streamlit. Runs only against synthetic ransomware-like behaviour in a sandbox. No benchmark results yet.</p>
+        <p class="who">Solo project / Linux / second build</p>
+        <p>A ransomware detector that collects forensic evidence at the moment it fires. The second build traces file writes in the kernel with eBPF, freezes the suspect processes and seals the evidence before it restores anything.</p>
+        <p class="fine">Runs only against synthetic ransomware-like behaviour. Measured in a container so far, so there are no final results yet. <a href="https://github.com/Raavi29/RansomGuard">Code on GitHub</a>.</p>
       </article>
 
       <article class="panel" data-tilt>
@@ -322,7 +322,7 @@ h3 { margin: 0 0 12px; font-family: var(--display); font-weight: 800; font-size:
       <div class="l ok" role="listitem" style="--i:7"><span>[ OK ]</span><span class="ts">2026-07</span><span class="tx">IJCACI 2026, ransomware review presented</span></div>
       <div class="l ok" role="listitem" style="--i:8"><span>[ OK ]</span><span class="ts">2026-09</span><span class="tx">Arduino Edge AI Bootcamp completed</span></div>
       <div class="l ok" role="listitem" style="--i:9"><span>[ OK ]</span><span class="ts">2026-10</span><span class="tx">Cisco Cybersecurity Defense Analyst pathway completed</span></div>
-      <div class="l run" role="listitem" style="--i:10"><span>[ .. ]</span><span class="ts">2026-11</span><span class="tx">Google Gemini Student Ambassador, semester 2. TROPIC01 power analysis. RansomGuard architecture</span></div>
+      <div class="l run" role="listitem" style="--i:10"><span>[ .. ]</span><span class="ts">2026-11</span><span class="tx">Google Gemini Student Ambassador, semester 2. TROPIC01 power analysis. RansomGuard, second build</span></div>
       <div class="l todo" role="listitem" style="--i:11"><span>[ -- ]</span><span class="ts">2026-12</span><span class="tx">VLED Lab internship ends on the 31st</span></div>
       <div class="l todo" role="listitem" style="--i:12"><span>[ -- ]</span><span class="ts">2027</span><span class="tx">Summer research placement, hardware security and digital forensics</span></div>
     </div>

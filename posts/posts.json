@@ -1,5 +1,17 @@
 [
   {
+    "slug": "surakshacheck-ghci-2027",
+    "title": "SurakshaCheck: is a chatbot's phone safety advice safe to follow?",
+    "date": "2026-12-23",
+    "summary": "My solo entry for the GHCI 2027 Hackathon, shortlisted for Round 2: a benchmark and a fix layer for the advice chatbots give people who are being watched, in English, Hindi and Hinglish.",
+    "tags": [
+      "ai-safety",
+      "tech-abuse",
+      "hackathon"
+    ],
+    "minutes": 3
+  },
+  {
     "slug": "hcl-04-acl-network-segmentation",
     "title": "ACL network segmentation in Cisco Packet Tracer",
     "date": "2026-12-05",
@@ -100,7 +112,7 @@
     "slug": "ransomguard-architecture",
     "title": "RansomGuard: ransomware detection that preserves evidence",
     "date": "2026-11-27",
-    "summary": "A detector that builds a forensic evidence package at the moment it fires. Architecture phase, no benchmark results yet.",
+    "summary": "A Linux detector that seals a forensic evidence package at the moment it fires. What the first version does, what the second build changes, and what I have measured so far.",
     "tags": [
       "ransomware",
       "forensics"
