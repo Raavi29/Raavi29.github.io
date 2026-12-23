@@ -1,7 +1,7 @@
 [
   {
-    "slug": "surakshacheck-ghci-2027",
-    "title": "SurakshaCheck: is a chatbot's phone safety advice safe to follow?",
+    "slug": "404-stalker-not-found",
+    "title": "404: Stalker Not Found. Is a chatbot's phone safety advice safe to follow?",
     "date": "2026-12-23",
     "summary": "My solo entry for the GHCI 2027 Hackathon, shortlisted for Round 2: a benchmark and a fix layer for the advice chatbots give people who are being watched, in English, Hindi and Hinglish.",
     "tags": [
