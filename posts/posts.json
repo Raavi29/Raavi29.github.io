@@ -143,9 +143,9 @@
   },
   {
     "slug": "saheli-yi-yuva-2026",
-    "title": "Saheli: a WhatsApp-first marketplace for homebound women",
+    "title": "Saheli: paid work for women who cannot leave home",
     "date": "2026-11-27",
-    "summary": "My team's prototype from the CII Yi Yuva national grand finale 2026: piece-work for women at home, what was real and what was simulated, and the access-control bugs a later review found.",
+    "summary": "My team's project from the CII Yi Yuva national grand finale 2026: piece-work for women at home, what is real and what is demo data, and three access-control bugs found and fixed later.",
     "tags": [
       "hackathon",
       "product"
