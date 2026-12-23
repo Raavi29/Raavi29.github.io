@@ -14,9 +14,27 @@ Most ransomware detectors stop at an alert. RansomGuard collects evidence at the
 
 ## The first version
 
-It watches a sandbox folder over a rolling 60-second window and moves from normal to suspicious to confirmed as changes and renames pile up. On a confirmed incident it writes a package with a summary, the event timeline, copies of the affected files and a SHA-256 manifest. A small Flask dashboard shows the incidents.
+It watches a sandbox folder and keeps a rolling 60-second window. Five rules decide what counts as an incident:
 
-It has two gaps that matter. It knows what happened but not which process did it, and it does not block anything.
+- 20 or more modifications. Suspicious.
+- 15 or more renames. Suspicious.
+- 30 or more distinct files touched. Confirmed.
+- Renames divided by modifications at 0.7 or more. Confirmed.
+- Deletions divided by modifications at 0.5 or more. Confirmed.
+
+Each alert names the rule, the measured value and the threshold. It is designed to write a package with a summary, the event timeline, copies of the affected files, their SHA-256 hashes and a manifest, and a verifier hashes everything again. A small Flask dashboard shows the incidents.
+
+## What the first version got wrong
+
+The unit tests check the parts, and they pass once the `reports/` folder exists. The evaluator runs the whole pipeline on four scenarios, and on 23 December 2026 it flagged all four. Two of them were normal activity. The causes are specific:
+
+1. **The evaluator triggers its own detector.** It starts the monitor and then creates 50 dummy files, which crosses the thresholds before the scenario begins. The measured latency came out slightly negative, which gives it away: the alert fired before the clock started.
+2. **Evidence collection fails on real events.** The monitor logs an empty destination path for anything that is not a rename. The collector treats that empty value as a file and stops, so the package has no hashes, manifest or report.
+3. **The timeline is empty.** The filter compares file paths with the field names of the event instead of the values, so nothing ever matches.
+
+The second fault matters most, because the evidence package is the reason the project exists. The tests missed it because they feed the collector tidier events than the monitor really produces.
+
+There are also two gaps in the design. It knows what happened but not which process did it, and it does not block anything.
 
 ## The second build
 

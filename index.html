@@ -277,9 +277,9 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
             <li><b>SPI</b>Raw SPI commands tested in software against the conformance spec</li>
             <li><b>Firmware</b>STM32 firmware decompiled in Ghidra</li>
             <li><b>Keys</b>Mac-and-Destroy checked across 11 PIN attempts</li>
-            <li class="next"><b>Power</b>Hardware power and SPI bus analysis with a ChipWhisperer Husky, not started</li>
+            <li class="next"><b>Power</b>Hardware power and SPI bus analysis with a ChipWhisperer Husky, equipment set up, no traces yet</li>
           </ul>
-          <p class="fine">Code and report are lab-restricted, so there is no public repository.</p>
+          <p class="fine">Code and report are lab-restricted, so there is no public repository. <a href="post.html?p=tropic01-secure-element-analysis">Field note</a></p>
           <p class="fine"><a href="certificates/iit-bhilai-internship-certificate.jpg" target="_blank" rel="noopener">Internship certificate</a> from IIT Bhilai, signed by Dr. Dhiman Saha (10 June to 10 August 2026).</p>
         </article>
 
@@ -289,6 +289,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
           <h3>TrusToken and Rowhammer</h3>
           <p class="who">IIT Bhilai / June to August 2026</p>
           <p>Attack and analysis work on a cryptographic USB token built by C-DAC Noida and IIT Bhilai, and a Rowhammer attack implemented in a simulated environment. The token is an industry project, so I keep the details private.</p>
+          <p class="fine"><a href="post.html?p=power-analysis-and-rowhammer-practice">Field note on the Rowhammer practice</a></p>
         </article>
 
         <article class="card" id="c-ijcaci" data-th="rw">
@@ -297,7 +298,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
           <h3>Intelligent ransomware defence, reviewed</h3>
           <p class="who">IJCACI 2026 / with Prof. Merry KP / July 2026</p>
           <p>A systematic review of machine learning and deep learning ransomware detection across four years of literature, validated in FlareVM and REMnux. It found a gap between detection accuracy and forensic recoverability. RansomGuard starts there.</p>
-          <p class="fine">Accepted and presented. The publishing contract is signed and the paper is not in print yet.</p>
+          <p class="fine">Accepted and presented. The publishing contract is signed and the paper is not in print yet. <a href="post.html?p=ransomware-review-ijcaci-2026">Field note</a></p>
           <p class="fine"><a href="certificates/ijcaci-2026-presentation-certificate.jpg" target="_blank" rel="noopener">Certificate of presentation</a> for paper 894, IJCACI 2026 (24 to 25 July 2026).</p>
         </article>
 
@@ -306,7 +307,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
           <span class="stamp live">In build</span>
           <h3>RansomGuard</h3>
           <p class="who">Solo project / Linux / second build</p>
-          <p>A ransomware detector that collects forensic evidence at the moment it fires. The first version watches a folder for bursts of changes and packs the event timeline, the affected files and their SHA-256 hashes.</p>
+          <p>A ransomware detector designed to collect forensic evidence at the moment it fires. The first version watches a folder for bursts of changes. Its first full run raised false alarms and broke the evidence step, and the field note says why.</p>
           <p>The second build traces file writes in the kernel with eBPF, freezes the suspect processes and seals the evidence before it restores anything.</p>
           <p class="fine">Runs only against synthetic ransomware-like behaviour. Measured in a container so far, so there are no final results yet.</p>
           <p class="fine"><a href="https://github.com/Raavi29/RansomGuard">Code on GitHub</a> / <a href="post.html?p=ransomguard-architecture">Field note</a></p>
@@ -359,7 +360,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
       <li class="ent ok" style="--i:7"><span class="ts">2026-07</span><span class="stamp">LOGGED</span><span class="tx">IJCACI 2026, ransomware review presented</span></li>
       <li class="ent ok" style="--i:8"><span class="ts">2026-09</span><span class="stamp">LOGGED</span><span class="tx">Arduino Edge AI Bootcamp completed</span></li>
       <li class="ent ok" style="--i:9"><span class="ts">2026-10</span><span class="stamp">LOGGED</span><span class="tx">Cisco Cybersecurity Defense Analyst pathway completed</span></li>
-      <li class="ent run" style="--i:10"><span class="ts">2026-11</span><span class="stamp">OPEN</span><span class="tx">Google Gemini Student Ambassador, semester 2. TROPIC01 hardware analysis, not started</span></li>
+      <li class="ent run" style="--i:10"><span class="ts">2026-11</span><span class="stamp">OPEN</span><span class="tx">Google Gemini Student Ambassador, semester 2. TROPIC01 hardware analysis, at setup</span></li>
       <li class="ent ok" style="--i:11"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">HCLTech networks and operating systems training completed</span></li>
       <li class="ent ok" style="--i:12"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">404: Stalker Not Found shortlisted for Round 2, GHCI 2027 Hackathon</span></li>
       <li class="ent run" style="--i:13"><span class="ts">2026-12</span><span class="stamp">OPEN</span><span class="tx">RansomGuard, second build</span></li>
@@ -384,20 +385,20 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
       <article class="card"><span class="tent" aria-label="Exhibit G">G</span>
         <h3>Saheli</h3>
         <div class="res"><b>CII Yi Yuva National Grand Finale 2026</b>Team lead</div>
-        <p>A WhatsApp-first labour marketplace for homebound women to take contracts from small businesses. Trust scores, UPI payouts and Hindi voice input.</p>
-        <p class="fine"><a href="https://github.com/Raavi29/saheli">Code on GitHub</a></p>
+        <p>A WhatsApp-first labour marketplace for homebound women to take contracts from small businesses. Trust scores, UPI payouts and Hindi voice input. The prototype simulates the WhatsApp chat and the payments.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/saheli">Code on GitHub</a> / <a href="post.html?p=saheli-yi-yuva-2026">Field note</a></p>
       </article>
       <article class="card"><span class="tent" aria-label="Exhibit H">H</span>
         <h3>GreenLight</h3>
         <div class="res"><b>Smart India Hackathon 2025 national finalist, IIIT Dharwad</b>Primary presenter</div>
         <p>Intelligent traffic optimisation, tested with SUMO simulations on Linux. I presented it to the jury.</p>
-        <p class="fine"><a href="https://github.com/Raavi29/SIH-2025">Code on GitHub</a></p>
+        <p class="fine"><a href="https://github.com/Raavi29/SIH-2025">Code on GitHub</a> / <a href="post.html?p=green-light-sih-2025">Field note</a></p>
       </article>
       <article class="card"><span class="tent" aria-label="Exhibit I">I</span>
         <h3>One True Friend</h3>
         <div class="res"><b>SAP Hackfest North Region 2026, finale round</b>Team lead</div>
         <p>An inclusive workforce intelligence platform, taken to the grand finale round.</p>
-        <p class="fine"><a href="https://github.com/Raavi29/One-True-Friend">Code on GitHub</a></p>
+        <p class="fine"><a href="https://github.com/Raavi29/One-True-Friend">Code on GitHub</a> / <a href="post.html?p=one-true-friend-sap-hackfest">Field note</a></p>
       </article>
       <article class="card"><span class="tent" aria-label="Exhibit J">J</span>
         <h3>CyberShield</h3>
@@ -796,7 +797,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
       if (!Array.isArray(list) || !list.length) return;
       list.sort((a, b) => String(b.date).localeCompare(String(a.date)));
       box.textContent = "";
-      list.slice(0, 12).forEach((p) => {
+      list.forEach((p) => {
         if (!p || !p.slug || !p.title) return;
         const el = document.createElement("article"); el.className = "card note";
         const pin = document.createElement("span"); pin.className = "pin"; el.appendChild(pin);

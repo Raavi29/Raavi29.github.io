@@ -106,18 +106,18 @@
       "ransomware",
       "paper"
     ],
-    "minutes": 4
+    "minutes": 2
   },
   {
     "slug": "ransomguard-architecture",
     "title": "RansomGuard: ransomware detection that preserves evidence",
     "date": "2026-11-27",
-    "summary": "A Linux detector that seals a forensic evidence package at the moment it fires. What the first version does, what the second build changes, and what I have measured so far.",
+    "summary": "A Linux detector meant to seal a forensic evidence package at the moment it fires. What the first version got wrong, what the second build changes, and what I have measured so far.",
     "tags": [
       "ransomware",
       "forensics"
     ],
-    "minutes": 3
+    "minutes": 5
   },
   {
     "slug": "green-light-sih-2025",
@@ -134,23 +134,23 @@
     "slug": "one-true-friend-sap-hackfest",
     "title": "One True Friend: an inclusive workforce platform for SAP Hackfest 2026",
     "date": "2026-11-27",
-    "summary": "A six-agent platform that matches workers to jobs with human review on every match, taken to the finale round of SAP Hackfest North Region 2026.",
+    "summary": "Six rule-based agents that turn a life story into skills and match them to jobs, from the finale round of SAP Hackfest North Region 2026. Where it worked, and where it repeated the problem it set out to fix.",
     "tags": [
       "hackathon",
       "ai-agents"
     ],
-    "minutes": 3
+    "minutes": 5
   },
   {
     "slug": "saheli-yi-yuva-2026",
     "title": "Saheli: a WhatsApp-first marketplace for homebound women",
     "date": "2026-11-27",
-    "summary": "My team's entry at the CII Yi Yuva national grand finale 2026: a labour marketplace that works through WhatsApp.",
+    "summary": "My team's prototype from the CII Yi Yuva national grand finale 2026: piece-work for women at home, what was real and what was simulated, and the access-control bugs a later review found.",
     "tags": [
       "hackathon",
       "product"
     ],
-    "minutes": 2
+    "minutes": 4
   },
   {
     "slug": "owasp-nettacker-contributions",
@@ -161,28 +161,28 @@
       "open-source",
       "nettacker"
     ],
-    "minutes": 4
+    "minutes": 2
   },
   {
     "slug": "malware-analysis-lab",
     "title": "A malware analysis lab on one desktop",
     "date": "2026-11-27",
-    "summary": "The lab I built for ransomware work: REMnux and FlareVM on Host-Only networking, on my own machine.",
+    "summary": "FlareVM and REMnux on Host-Only networking, on my own desktop. Why it is set up this way, and what Host-Only does not protect.",
     "tags": [
       "malware",
       "lab"
     ],
-    "minutes": 2
+    "minutes": 4
   },
   {
     "slug": "power-analysis-and-rowhammer-practice",
     "title": "Practice work: power traces on a ChipWhisperer Nano and Rowhammer in simulation",
     "date": "2026-11-27",
-    "summary": "Two exercises I used to learn side-channel and fault attacks before touching real hardware.",
+    "summary": "Two days with a ChipWhisperer Nano ended in a power trace I could not trust. Why, what I would do in order next time, and what a Rowhammer simulation can and cannot show.",
     "tags": [
       "side-channel",
       "learning"
     ],
-    "minutes": 2
+    "minutes": 6
   }
 ]

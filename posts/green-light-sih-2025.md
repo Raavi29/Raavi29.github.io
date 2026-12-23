@@ -12,10 +12,21 @@ The final code is about 3,400 lines of Python. It detects vehicles in camera fee
 
 I trained a YOLOv5l model for 50 epochs at 640 px on the India Driving Dataset, with 31,569 training and 10,225 validation images and 15 classes, including autorickshaws and riders. The last of three training runs reached precision 0.78, recall 0.35 and mAP@0.5 of 0.40 on validation.
 
+![Precision and recall of the final model on the validation set](posts/images/green-light-pr-curve.png)
+
+Recall is the weak point. At 0.35, the model misses about two in three labelled objects in the validation images. For a traffic signal that matters more than precision does, because a queue that nobody counts gets no green time.
+
 ## The four hours before the demo
 
 With about four hours left, the team's work was falling apart. My mentor asked me to build a SUMO simulation that showed the team's model. I had never used SUMO and knew only basic terminal commands. I read up on the commands that control SUMO, got it running, and it worked well. My professor was proud of it.
 
+## What I would test next
+
+The simulation showed the model working, and it did not measure how much time it saves. A fair test would run the same SUMO traffic twice, once with fixed timers and once with the adaptive signal, and compare the average waiting time. The repository has no such comparison, so I make no claim about reduced congestion.
+
 ## Where the code is
 
-The final code is public: [Raavi29/SIH-2025](https://github.com/Raavi29/SIH-2025).
+- Detection, tracking, decision engine and SUMO files: [Raavi29/SIH-2025](https://github.com/Raavi29/SIH-2025)
+- React dashboard: [Raavi29/Green_Light_Team_Void_Pointers](https://github.com/Raavi29/Green_Light_Team_Void_Pointers)
+
+*Updated 23 December 2026.*

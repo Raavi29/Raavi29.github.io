@@ -4,7 +4,7 @@ A secure element is a chip that makes a promise: it holds cryptographic keys and
 
 This note is the investigator's version of that work. It is not a break of the chip. Most of what I found is the chip behaving exactly as documented, which is its own kind of result, plus a cluster of findings that are really about the tooling and the devkit around the chip rather than the secure element itself.
 
-The report covers the software phase only, as of 27 June 2026: 62 findings logged against 30 pieces of evidence. The hardware side-channel phase had not started.
+The report covers the software phase only, as of 27 June 2026: 62 findings logged against 30 pieces of evidence. The hardware side-channel phase had not started at that point.
 
 ## What the device actually is
 
@@ -66,4 +66,4 @@ The lesson is one I will carry into every hardware audit: a failing test is a cl
 
 ## Where it stands
 
-As of the report, the software analysis is complete and the hardware phase — power analysis and SPI bus probing — has not started. The code and the full report belong to the lab, so there is no finding-by-finding dump or public repository here. What I can share is the shape of the work: take a chip that makes specific promises, check each one against the hardware, and be careful about which layer a surprise actually lives in.
+The software analysis is complete. After that report I connected the lab's ChipWhisperer Husky and PhyWhisperer-USB and began the environment checks for the hardware phase. I have captured no power traces from TROPIC01, so there is no side-channel result to report. My first attempts at power traces were on a training board, and I wrote about [what went wrong there](/post.html?p=power-analysis-and-rowhammer-practice). The code and the full report belong to the lab, so there is no finding-by-finding dump or public repository here. What I can share is the shape of the work: take a chip that makes specific promises, check each one against the hardware, and be careful about which layer a surprise actually lives in.
