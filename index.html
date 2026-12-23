@@ -211,7 +211,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
 <div class="progress" id="progress" aria-hidden="true"></div>
 <nav class="nav" id="nav" aria-label="Sections">
   <a class="mk" href="#hero" aria-label="Top">PK</a>
-  <a href="#case">Summary</a><a href="#board">Board</a><a href="#demo">Demo</a><a href="#custody">Custody</a><a href="#finals">Finals</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
+  <a href="#case">Summary</a><a href="#board">Board</a><a href="#demo">Demo</a><a href="#custody">Custody</a><a href="#finals">Finals</a><a href="#bench">Bench</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
 </nav>
 
 <header class="hero" id="hero">
@@ -410,6 +410,72 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
   </div>
 </section>
 
+<section id="bench">
+  <div class="wrap">
+    <div class="sec-head"><h2>Everything else on the bench</h2><p class="sec-note">Labs, coursework and tools, smaller than the cases above.</p></div>
+    <div class="exh">
+      <article class="card"><span class="tent" aria-label="Exhibit K">K</span>
+        <h3>Network Intrusion Detection System</h3>
+        <div class="res"><b>Python, Isolation Forest</b>Solo project</div>
+        <p>Groups packets into flows, scores each one and raises an alert. On real traffic from CIC-IDS2017 the detector is weak, and the note says exactly where it fails.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/Network-Intrusion-Detection-System">Code on GitHub</a> &middot; <a href="post.html?p=nids-isolation-forest-real-traffic">Field note</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit L">L</span>
+        <h3>ACLs and network segmentation</h3>
+        <div class="res"><b>Cisco Packet Tracer</b>HCLTech curriculum project</div>
+        <p>Two LANs, two routers and one rule. A single PC loses HTTPS to the server and everything else keeps working.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/hcl-04-acl-network-segmentation">Configs on GitHub</a> &middot; <a href="post.html?p=hcl-04-acl-network-segmentation">Field note</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit M">M</span>
+        <h3>KeyTrail</h3>
+        <div class="res"><b>Research prototype, in build</b>Separate from RansomGuard</div>
+        <p>Login certificates that last minutes, tied to a security key and the laptop's TPM, with a trail that shows who did what. It runs in a lab with a software TPM and a software key.</p>
+        <p class="fine">The experiments are still running and the code is not public yet.</p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit N">N</span>
+        <h3>LAN attacks, read as evidence</h3>
+        <div class="res"><b>ARP spoofing and rogue DHCP</b>HCLTech training</div>
+        <p>Two ways to sit in the middle of a local network, both demonstrated in class. The reading of what each one leaves for an investigator is mine.</p>
+        <p class="fine"><a href="post.html?p=arp-spoofing-what-it-leaves-behind">ARP note</a> &middot; <a href="post.html?p=rogue-dhcp-taking-the-gateway">DHCP note</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit O">O</span>
+        <h3>Malware analysis lab</h3>
+        <div class="res"><b>REMnux and FlareVM</b>Built on my own desktop</div>
+        <p>Two analysis machines on host-only networking, so a sample can reach the lab and not the internet.</p>
+        <p class="fine"><a href="post.html?p=malware-analysis-lab">Field note</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit P">P</span>
+        <h3>Power traces and Rowhammer</h3>
+        <div class="res"><b>ChipWhisperer Nano, simulator</b>Practice work</div>
+        <p>A first power trace that I could not trust, and a Rowhammer attack in simulation. The note says what went wrong and what I would check first next time.</p>
+        <p class="fine"><a href="post.html?p=power-analysis-and-rowhammer-practice">Field note</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit Q">Q</span>
+        <h3>LifeOS</h3>
+        <div class="res"><b>FastAPI, SQLite, React</b>Solo project, in build</div>
+        <p>A personal planner that runs on my own machine. Tasks, deadlines, a calendar that catches overlaps, exams, clubs and research in one place, with backups.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/LifeOS">Code on GitHub</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit R">R</span>
+        <h3>StudyHub</h3>
+        <div class="res"><b>React, TypeScript, Express, SQLite</b>Solo project</div>
+        <p>A study planner with accounts, courses, due dates, a seven-day view and a focus timer.</p>
+        <p class="fine">The repository is private for now.</p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit S">S</span>
+        <h3>File Cloakroom</h3>
+        <div class="res"><b>Node, Express, SQLite</b>Solo project</div>
+        <p>Hand in a file, get a ticket and a link. The file deletes itself after the time you picked.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/repo">Code on GitHub</a></p>
+      </article>
+      <article class="card span2"><span class="tent" aria-label="Exhibit T">T</span>
+        <h3>Coursework</h3>
+        <div class="res"><b>DBS Global University</b>B.Tech projects</div>
+        <p>A vulnerability scanner study that ran OWASP ZAP against DVWA (group of seven), a login and role-based access system in C++, and a university data management system in C.</p>
+      </article>
+    </div>
+  </div>
+</section>
 <section id="notes">
   <div class="wrap">
     <div class="sec-head"><h2>Field notes</h2><p class="sec-note">Write-ups on hardware security, digital forensics and what I am learning in the lab.</p></div>
