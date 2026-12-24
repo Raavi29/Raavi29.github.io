@@ -1,5 +1,7 @@
 # An Isolation Forest IDS that passes on synthetic traffic and misses DoS on real traffic
 
+*Updated 24 December 2026: the last section is new. Everything above it describes the November version.*
+
 ## What I built
 
 The IDS groups packets into flows and computes 13 features per flow: packet and byte counts, duration, packet and bit rate, packet length mean and spread, SYN, FIN and ACK ratios, mean inter-arrival time, and TCP/UDP flags. An Isolation Forest scores each finished flow, and a score below -0.05 raises an alert. It reads live capture, replays PCAP files or generates synthetic traffic, and a Streamlit dashboard shows the alerts. The test suite has 27 pytest tests and all pass.
@@ -37,9 +39,30 @@ Training on the same day's benign flows removes the shift between Monday and the
 
 The features themselves carry signal. A supervised random forest on the same 13 features reaches AUC 0.98 to 1.0 within a single day. Trained on Monday to Wednesday, it reaches 0.83 on DDoS and 0.98 on PortScan. It still fails on Bot and Infiltration.
 
-## Limits
+## Limits of that version
 
 - Port scans are missed by design. Each probe is a one-packet flow, and flows under 5 packets are not scored. Catching scans needs per-source features, such as distinct ports contacted per second, which this version does not have.
 - The numbers above come from CICFlowMeter's flow statistics, not from packets. The packet-level path is `scripts/evaluate_pcap.py`, and these results do not use it.
 - One training day, one dataset and one detector.
 - The synthetic evaluation is a simulation and stays in the repository only as a pipeline check.
+
+## What I changed in December
+
+The model was looking at one flow at a time, and a scan or a flood is not one strange flow. It is one sender doing an ordinary thing far too often. So I added plain rules that count connections per sender:
+
+- A port scan is 15 or more ports of one machine that do not answer, in 5 minutes.
+- A host sweep is the same port on 25 or more machines that do not answer, in 5 minutes.
+- A connection burst is 100 connections to one service within 10 seconds, which covers password guessing and HTTP floods.
+
+I set these limits before opening any of the test captures and did not change them afterwards. Then I replayed recorded attacks from another public dataset, CSE-CIC-IDS2018, from packets this time and not from flow statistics.
+
+- The rules found 8 of the 9 attacks: FTP and SSH password guessing, four DoS attacks and two port scans from infected machines.
+- They missed the web attacks (login guessing, XSS and SQL injection). Those hide inside normal-looking requests, and counting connections cannot see them.
+- On eight ordinary machines from other days the rules raised no false alarm.
+- The model, on the same traffic, flagged between 0% and 6% of the attack flows it could score, depending on the attack. It also flagged 6.8% of the ordinary ones, so its alerts tell you nothing.
+
+![The dashboard, here with simulated traffic](posts/images/nids-dashboard.jpg)
+
+So the simple part works and the machine learning part does not, for this job and with these features. I kept both in the tool, for hiding the weaker one would make the note useless. No distributed attack and no host sweep was in this test, so I cannot say anything about those on real traffic.
+
+The repository now has 44 tests.
