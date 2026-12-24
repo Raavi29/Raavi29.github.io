@@ -160,7 +160,7 @@
     "slug": "green-light-sih-2025",
     "title": "Green Light: adaptive traffic signals for Smart India Hackathon 2025",
     "date": "2026-11-27",
-    "summary": "Team Void Pointers' national-finalist project at IIIT Dharwad: vehicle detection, a risk engine, a SUMO simulation and the four hours before the demo.",
+    "summary": "Team Void Pointers' national-finalist project at IIIT Dharwad: vehicle detection, a risk engine, the four hours before the demo, and how much waiting it saves in simulation.",
     "tags": [
       "hackathon",
       "computer-vision"
