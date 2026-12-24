@@ -1,5 +1,42 @@
 [
   {
+    "slug": "embedded-lab-smart-agriculture",
+    "title": "Embedded lab 5: a soil moisture monitor, and how far to trust it",
+    "date": "2026-12-24",
+    "summary": "A NodeMCU that reads soil moisture and serves its own live dashboard. The reading fell from 94% to 52% in the same soaked pot, and the note explains why.",
+    "tags": [
+      "embedded",
+      "iot",
+      "esp8266",
+      "lab"
+    ],
+    "minutes": 4
+  },
+  {
+    "slug": "embedded-lab-washing-machine",
+    "title": "Embedded lab 2: a washing machine controller with one button",
+    "date": "2026-12-24",
+    "summary": "Three wash modes, a relay-driven motor and a single push button on an Arduino Uno, plus the debounce fault I found when I read my own sketch again.",
+    "tags": [
+      "embedded",
+      "arduino",
+      "lab"
+    ],
+    "minutes": 3
+  },
+  {
+    "slug": "embedded-lab-traffic-light",
+    "title": "Embedded lab 1: a four-way traffic light as a state machine",
+    "date": "2026-12-24",
+    "summary": "Twelve LEDs, eight states and one timer on an Arduino Uno, and the two things a real junction would need that mine does not have.",
+    "tags": [
+      "embedded",
+      "arduino",
+      "lab"
+    ],
+    "minutes": 2
+  },
+  {
     "slug": "404-stalker-not-found",
     "title": "404: Stalker Not Found. Is a chatbot's phone safety advice safe to follow?",
     "date": "2026-12-23",
