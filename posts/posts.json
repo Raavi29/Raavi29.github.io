@@ -1,5 +1,17 @@
 [
   {
+    "slug": "agni-watch-crisis-hub",
+    "title": "Agni-watch: one map for India's emergencies",
+    "date": "2026-12-24",
+    "summary": "A crisis hub that reads official warnings and news in English and Hindi, sorts them and maps them. What it got right on its first real day, and what it missed.",
+    "tags": [
+      "crisis-response",
+      "full-stack",
+      "python"
+    ],
+    "minutes": 4
+  },
+  {
     "slug": "embedded-lab-smart-agriculture",
     "title": "Embedded lab 5: a soil moisture monitor, and how far to trust it",
     "date": "2026-12-24",

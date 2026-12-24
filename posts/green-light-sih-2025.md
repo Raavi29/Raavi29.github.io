@@ -10,7 +10,7 @@ The final code is about 3,400 lines of Python. It detects vehicles in camera fee
 
 ## The detector
 
-I trained a YOLOv5l model for 50 epochs at 640 px on the India Driving Dataset, with 31,569 training and 10,225 validation images and 15 classes, including autorickshaws and riders. The last of three training runs reached precision 0.78, recall 0.35 and mAP@0.5 of 0.40 on validation.
+As a team we trained a YOLOv5l model for 50 epochs at 640 px on the India Driving Dataset, with 31,569 training and 10,225 validation images and 15 classes, including autorickshaws and riders. The last of three training runs reached precision 0.78, recall 0.35 and mAP@0.5 of 0.40 on validation.
 
 ![Precision and recall of the final model on the validation set](posts/images/green-light-pr-curve.png)
 
