@@ -1,5 +1,17 @@
 [
   {
+    "slug": "semester-3-read-for-forensics",
+    "title": "Semester 3, read by a future investigator",
+    "date": "2026-12-24",
+    "summary": "Seven subjects and one question: which parts will I use when I am looking at evidence? What I kept, what I built, and what the semester did not cover.",
+    "tags": [
+      "dfir",
+      "coursework",
+      "learning"
+    ],
+    "minutes": 4
+  },
+  {
     "slug": "agni-watch-crisis-hub",
     "title": "Agni-watch: one map for India's emergencies",
     "date": "2026-12-24",
