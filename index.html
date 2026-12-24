@@ -306,10 +306,10 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
           <span class="pin"></span><span class="tent" aria-label="Exhibit D">D</span>
           <span class="stamp live">In build</span>
           <h3>RansomGuard</h3>
-          <p class="who">Solo project / Linux / second build</p>
+          <p class="who">Solo project / Linux / v1, December 2026</p>
           <p>A ransomware detector designed to collect forensic evidence at the moment it fires. The first version watches a folder for bursts of changes. Its first full run raised false alarms and broke the evidence step, and the field note says why.</p>
-          <p>The second build traces file writes in the kernel with eBPF, freezes the suspect processes and seals the evidence before it restores anything.</p>
-          <p class="fine">Runs only against synthetic ransomware-like behaviour. Measured in a container so far, so there are no final results yet.</p>
+          <p>v1 traces file writes in the kernel with eBPF, freezes the suspect processes and seals the evidence before it restores anything. In a small trial it stopped all 47 synthetic attacks and brought every file back. It also raised a false alarm on a harmless gpg job, and that is still open.</p>
+          <p class="fine">Synthetic behaviour only, on one cloud machine. The two-machine lab and the comparison with Wazuh come next, so these are trial numbers and not results.</p>
           <p class="fine"><a href="https://github.com/Raavi29/RansomGuard">Code on GitHub</a> / <a href="post.html?p=ransomguard-architecture">Field note</a></p>
         </article>
 
@@ -363,7 +363,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
       <li class="ent run" style="--i:10"><span class="ts">2026-11</span><span class="stamp">OPEN</span><span class="tx">Google Gemini Student Ambassador, semester 2. TROPIC01 hardware analysis, at setup</span></li>
       <li class="ent ok" style="--i:11"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">HCLTech networks and operating systems training completed</span></li>
       <li class="ent ok" style="--i:12"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">404: Stalker Not Found shortlisted for Round 2, GHCI 2027 Hackathon</span></li>
-      <li class="ent run" style="--i:13"><span class="ts">2026-12</span><span class="stamp">OPEN</span><span class="tx">RansomGuard, second build</span></li>
+      <li class="ent run" style="--i:13"><span class="ts">2026-12</span><span class="stamp">OPEN</span><span class="tx">RansomGuard v1 finished, two-machine lab next</span></li>
       <li class="ent todo" style="--i:14"><span class="ts">2026-12</span><span class="stamp">PENDING</span><span class="tx">VLED Lab internship ends on the 31st</span></li>
       <li class="ent todo" style="--i:15"><span class="ts">2027-01</span><span class="stamp">PENDING</span><span class="tx">GHCI 2027 Hackathon, Round 2 submission</span></li>
       <li class="ent todo" style="--i:16"><span class="ts">2027</span><span class="stamp">PENDING</span><span class="tx">Summer research placement, hardware security and digital forensics</span></li>
