@@ -414,30 +414,30 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
   <div class="wrap">
     <div class="sec-head"><h2>Everything else on the bench</h2><p class="sec-note">Labs, coursework and tools, smaller than the cases above.</p></div>
     <div class="exh">
-      <article class="card"><span class="tent" aria-label="Exhibit K">K</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit K">K</span>
+        <h3>Nine security papers, rebuilt</h3>
+        <div class="res"><b>Python, public data only</b>Paper reproductions</div>
+        <p>Malware, ransomware, side channels, network intrusion, file forensics and system logs. Each report puts the paper's claims next to what came out, and adds one test the paper did not do.</p>
+        <p>EMBER gave the same result as the paper. DeepLog reached its published score on some random starts and not on others, and one counting rule beat it. A ransomware check that reads only the first 256 bytes of a file missed 5 of 22 families it had never seen.</p>
+        <p class="fine"><a href="https://github.com/Raavi29/paper-reproductions">Code and reports on GitHub</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit L">L</span>
         <h3>Network Intrusion Detection System</h3>
         <div class="res"><b>Python, rules and Isolation Forest</b>Solo project</div>
         <p>On recorded attacks from CSE-CIC-IDS2018, plain rules that count connections caught 8 of 9 and raised no false alarm on eight ordinary machines. The machine learning model missed most of them, and the note says why.</p>
         <p class="fine"><a href="https://github.com/Raavi29/Network-Intrusion-Detection-System">Code on GitHub</a> &middot; <a href="post.html?p=nids-isolation-forest-real-traffic">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit L">L</span>
+      <article class="card"><span class="tent" aria-label="Exhibit M">M</span>
         <h3>ACLs and network segmentation</h3>
         <div class="res"><b>Cisco Packet Tracer</b>HCLTech curriculum project</div>
         <p>Two LANs, two routers and one rule. A single PC loses HTTPS to the server and everything else keeps working.</p>
         <p class="fine"><a href="https://github.com/Raavi29/hcl-04-acl-network-segmentation">Configs on GitHub</a> &middot; <a href="post.html?p=hcl-04-acl-network-segmentation">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit M">M</span>
+      <article class="card"><span class="tent" aria-label="Exhibit N">N</span>
         <h3>KeyTrail</h3>
         <div class="res"><b>Research prototype</b>Separate from RansomGuard</div>
         <p>Login certificates that last minutes, tied to a security key and the laptop's TPM, with a trail that shows who did what. It runs in a lab with a software TPM and a software key.</p>
         <p class="fine">The lab experiments are done. Real hardware is next, and the code is not public yet.</p>
-      </article>
-      <article class="card span2"><span class="tent" aria-label="Exhibit N">N</span>
-        <h3>Agni-watch</h3>
-        <div class="res"><b>Python, FastAPI, React, TypeScript</b>From a plan for the DevBhoomi hackathon</div>
-        <p>A crisis hub for India. It reads official warnings and news in English and Hindi, works out what each one is about, joins the ones that describe the same event and puts them on a live map with the most serious first. An operator writes the rules for who gets told.</p>
-        <p class="fine">On 68 real headlines it had not seen before, it sorted 64 correctly. It uses word lists and not a trained model, and it is not an official warning service. The code is private for now.</p>
-        <p class="fine"><a href="post.html?p=agni-watch-crisis-hub">Field note</a></p>
       </article>
       <article class="card"><span class="tent" aria-label="Exhibit O">O</span>
         <h3>LAN attacks, read as evidence</h3>
@@ -445,49 +445,62 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
         <p>Two ways to sit in the middle of a local network, both demonstrated in class. The reading of what each one leaves for an investigator is mine.</p>
         <p class="fine"><a href="post.html?p=arp-spoofing-what-it-leaves-behind">ARP note</a> &middot; <a href="post.html?p=rogue-dhcp-taking-the-gateway">DHCP note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit P">P</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit P">P</span>
+        <h3>Agni-watch</h3>
+        <div class="res"><b>Python, FastAPI, React, TypeScript</b>From a plan for the DevBhoomi hackathon</div>
+        <p>A crisis hub for India. It reads official warnings and news in English and Hindi, works out what each one is about, joins the ones that describe the same event and puts them on a live map with the most serious first. An operator writes the rules for who gets told.</p>
+        <p class="fine">On 68 real headlines it had not seen before, it sorted 64 correctly. It uses word lists and not a trained model, and it is not an official warning service. The code is private for now.</p>
+        <p class="fine"><a href="post.html?p=agni-watch-crisis-hub">Field note</a></p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit Q">Q</span>
+        <h3>Apply or Skip</h3>
+        <div class="res"><b>Python, FastAPI</b>Solo project</div>
+        <p>Paste a job posting and it answers apply, consider or skip, and quotes the words that decided it. Then it drafts the documents from my own facts and flags anything that is not in them.</p>
+        <p class="fine">It runs on my own computer and works without AI. The code is private for now.</p>
+      </article>
+      <article class="card"><span class="tent" aria-label="Exhibit R">R</span>
         <h3>Malware analysis lab</h3>
         <div class="res"><b>REMnux and FlareVM</b>Built on my own desktop</div>
         <p>Two analysis machines on host-only networking, so a sample can reach the lab and not the internet.</p>
         <p class="fine"><a href="post.html?p=malware-analysis-lab">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit Q">Q</span>
+      <article class="card"><span class="tent" aria-label="Exhibit S">S</span>
         <h3>Power traces and Rowhammer</h3>
         <div class="res"><b>ChipWhisperer Nano, simulator</b>Practice work</div>
         <p>A first power trace that I could not trust, and a Rowhammer attack in simulation. The note says what went wrong and what I would check first next time.</p>
         <p class="fine"><a href="post.html?p=power-analysis-and-rowhammer-practice">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit R">R</span>
+      <article class="card"><span class="tent" aria-label="Exhibit T">T</span>
         <h3>LifeOS</h3>
         <div class="res"><b>FastAPI, SQLite, React</b>Solo project</div>
         <p>A student's whole week on one page, kept on my own machine with no account and no cloud. Tasks, deadlines, a wall calendar that refuses overlaps, study time, exams, applications and research, with search and backups.</p>
         <p class="fine"><a href="https://github.com/Raavi29/LifeOS">Code on GitHub</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit S">S</span>
+      <article class="card"><span class="tent" aria-label="Exhibit U">U</span>
         <h3>StudyHub</h3>
         <div class="res"><b>React, TypeScript, Express, SQLite</b>Solo project</div>
         <p>A study planner with accounts, courses, due dates, a seven-day view and a focus timer.</p>
         <p class="fine">The repository is private for now.</p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit T">T</span>
+      <article class="card"><span class="tent" aria-label="Exhibit V">V</span>
         <h3>File Cloakroom</h3>
         <div class="res"><b>Node, Express, SQLite</b>Solo project</div>
         <p>Hand in a file, get a ticket and a link. The file deletes itself after the time you picked.</p>
         <p class="fine"><a href="https://github.com/Raavi29/repo">Code on GitHub</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit U">U</span>
+      <article class="card"><span class="tent" aria-label="Exhibit W">W</span>
         <h3>Embedded systems lab</h3>
         <div class="res"><b>Arduino Uno, NodeMCU ESP8266</b>Semester 3 lab</div>
         <p>A traffic light, a washing machine controller and a soil moisture monitor on Wi-Fi. Each note ends with what I would fix.</p>
         <p class="fine"><a href="post.html?p=embedded-lab-traffic-light">Traffic light</a> &middot; <a href="post.html?p=embedded-lab-washing-machine">Washing machine</a> &middot; <a href="post.html?p=embedded-lab-smart-agriculture">Soil monitor</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit V">V</span>
+      <article class="card"><span class="tent" aria-label="Exhibit X">X</span>
         <h3>Winter break practice</h3>
         <div class="res"><b>Tutedude courses</b>Still studying</div>
         <p>Worked course projects I am going through over the break. Python, Java, C++ and SQL first, then a PHP shop, a workout tracker in the MERN stack, a Solidity contract for recommendation letters, a neural network in plain NumPy, and two web apps that are vulnerable on purpose.</p>
         <p class="fine">The repository is private for now.</p>
       </article>
-      <article class="card span2"><span class="tent" aria-label="Exhibit W">W</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit Y">Y</span>
         <h3>Coursework</h3>
         <div class="res"><b>DBS Global University</b>B.Tech projects</div>
         <p>A web vulnerability scan with OWASP ZAP against DVWA, a practice site that is broken on purpose. We did it as a group of seven, and the scan was run again on one laptop in December 2026. Also a login and role-based access system in C++, and a university data management system in C.</p>
