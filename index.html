@@ -292,8 +292,24 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
           <p class="fine"><a href="post.html?p=power-analysis-and-rowhammer-practice">Field note on the Rowhammer practice</a></p>
         </article>
 
-        <article class="card" id="c-ijcaci" data-th="rw">
+        <article class="card span2" id="c-xret" data-th="rw">
           <span class="pin"></span><span class="tent" aria-label="Exhibit C">C</span>
+          <span class="stamp live">Case open</span>
+          <h3>Xret ransomware at a hospital</h3>
+          <p class="who">Incident response and recovery / December 2026</p>
+          <p>A real attack that locked a hospital's servers. I ran the technical response: checks on the live machines, read-only disk handling, imaging and recovery. Three databases came back, rebuilt from a clean copy and verified. About 35 hours of entries did not.</p>
+          <ul class="flow">
+            <li><b>Entry</b>Exposed Remote Desktop, likely but not proven, because the logs were cleared</li>
+            <li><b>Spread</b>Open shares and an enabled Guest account</li>
+            <li><b>Files</b>Compared locked files with their originals and ruled out the Chaos family</li>
+            <li><b>Recovery</b>DBCC CHECKDB and RESTORE VERIFYONLY passed on all three databases</li>
+            <li class="next"><b>Sample</b>Not reverse engineered yet, isolated lab next</li>
+          </ul>
+          <p class="fine">Nothing was decrypted. Reported to CERT-In. <a href="post.html?p=xret-ransomware-hospital-response">Field note</a></p>
+        </article>
+
+        <article class="card" id="c-ijcaci" data-th="rw">
+          <span class="pin"></span><span class="tent" aria-label="Exhibit D">D</span>
           <span class="stamp done">Presented</span>
           <h3>Intelligent ransomware defence, reviewed</h3>
           <p class="who">IJCACI 2026 / with Prof. Merry KP / July 2026</p>
@@ -303,7 +319,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
         </article>
 
         <article class="card" id="c-guard" data-th="rw">
-          <span class="pin"></span><span class="tent" aria-label="Exhibit D">D</span>
+          <span class="pin"></span><span class="tent" aria-label="Exhibit E">E</span>
           <span class="stamp live">In build</span>
           <h3>RansomGuard</h3>
           <p class="who">Solo project / Linux / v1, December 2026</p>
@@ -313,8 +329,8 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
           <p class="fine"><a href="https://github.com/Raavi29/RansomGuard">Code on GitHub</a> / <a href="post.html?p=ransomguard-architecture">Field note</a></p>
         </article>
 
-        <article class="card" id="c-oss" data-th="none">
-          <span class="pin"></span><span class="tent" aria-label="Exhibit E">E</span>
+        <article class="card span2" id="c-oss" data-th="none">
+          <span class="pin"></span><span class="tent" aria-label="Exhibit F">F</span>
           <span class="stamp priv">Open source</span>
           <h3>Contributions</h3>
           <p><b>OWASP Nettacker.</b> One merged pull request (#1487, 15 April 2026): unit tests for the FTP and FTPS brute-force libraries, and a fix that closes the FTP connection after a brute-force attempt. I also proposed detection modules for two Fortinet CVEs, and neither was merged. Applied to GSoC 2026, not selected, still contributing.</p>
@@ -364,9 +380,10 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
       <li class="ent ok" style="--i:11"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">HCLTech networks and operating systems training completed</span></li>
       <li class="ent ok" style="--i:12"><span class="ts">2026-12</span><span class="stamp">LOGGED</span><span class="tx">404: Stalker Not Found shortlisted for Round 2, GHCI 2027 Hackathon</span></li>
       <li class="ent run" style="--i:13"><span class="ts">2026-12</span><span class="stamp">OPEN</span><span class="tx">RansomGuard v1 finished, two-machine lab next</span></li>
-      <li class="ent todo" style="--i:14"><span class="ts">2026-12</span><span class="stamp">PENDING</span><span class="tx">VLED Lab internship ends on the 31st</span></li>
-      <li class="ent todo" style="--i:15"><span class="ts">2027-01</span><span class="stamp">PENDING</span><span class="tx">GHCI 2027 Hackathon, Round 2 submission</span></li>
-      <li class="ent todo" style="--i:16"><span class="ts">2027</span><span class="stamp">PENDING</span><span class="tx">Summer research placement, hardware security and digital forensics</span></li>
+      <li class="ent run" style="--i:14"><span class="ts">2026-12</span><span class="stamp">OPEN</span><span class="tx">Xret ransomware response at a hospital: databases recovered, analysis continuing</span></li>
+      <li class="ent todo" style="--i:15"><span class="ts">2026-12</span><span class="stamp">PENDING</span><span class="tx">VLED Lab internship ends on the 31st</span></li>
+      <li class="ent todo" style="--i:16"><span class="ts">2027-01</span><span class="stamp">PENDING</span><span class="tx">GHCI 2027 Hackathon, Round 2 submission</span></li>
+      <li class="ent todo" style="--i:17"><span class="ts">2027</span><span class="stamp">PENDING</span><span class="tx">Summer research placement, hardware security and digital forensics</span></li>
     </ol>
   </div>
 </section>
@@ -375,32 +392,32 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
   <div class="wrap">
     <div class="sec-head"><h2>Built against a deadline</h2><p class="sec-note">Four hackathon projects and one from coursework.</p></div>
     <div class="exh">
-      <article class="card span2"><span class="tent" aria-label="Exhibit F">F</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit G">G</span>
         <h3>404: Stalker Not Found</h3>
         <div class="res"><b>GHCI 2027 Hackathon, shortlisted for Round 2</b>Solo entry</div>
         <p>People who are being watched by a partner, an ex or a stranger now ask chatbots how to make their phone safe. This project tests whether the answers are safe to follow in English, Hindi and Hinglish. It marks the risky lines the way a teacher marks homework, then writes a safer answer with Indian helplines.</p>
         <p class="fine">The prototype runs. The full benchmark has not been run yet, so there are no results to report. The code goes public with the Round 2 submission in January 2027.</p>
         <p class="fine"><a href="post.html?p=404-stalker-not-found">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit G">G</span>
+      <article class="card"><span class="tent" aria-label="Exhibit H">H</span>
         <h3>Saheli</h3>
         <div class="res"><b>CII Yi Yuva National Grand Finale 2026</b>Team lead</div>
         <p>A Hindi and English web app where women who work from home take factory jobs, send photo proof and deliver shop orders. Voice commands and a score counted from finished work. It runs on demo data, and no payment company is connected.</p>
         <p class="fine"><a href="https://github.com/Raavi29/saheli">Code on GitHub</a> / <a href="post.html?p=saheli-yi-yuva-2026">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit H">H</span>
+      <article class="card"><span class="tent" aria-label="Exhibit I">I</span>
         <h3>GreenLight</h3>
         <div class="res"><b>Smart India Hackathon 2025 national finalist, IIIT Dharwad</b>Primary presenter</div>
         <p>Traffic lights that set their own green time. In SUMO simulation, vehicles waited 5.9 s on average against 12.8 s with a 30-second fixed timer. It has not been tested on a real road. I presented it to the jury.</p>
         <p class="fine"><a href="https://github.com/Raavi29/SIH-2025">Backend</a> / <a href="https://github.com/Raavi29/Green_Light_Team_Void_Pointers">Dashboard</a> / <a href="post.html?p=green-light-sih-2025">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit I">I</span>
+      <article class="card"><span class="tent" aria-label="Exhibit J">J</span>
         <h3>One True Friend</h3>
         <div class="res"><b>SAP Hackfest North Region 2026, finale round</b>Team lead</div>
         <p>It reads what a person writes about their life, turns it into skills and matches those to jobs. Six agents built from fixed rules, seven SAP Fiori apps, and a stop for human review. Sample data only, not deployed.</p>
         <p class="fine"><a href="https://github.com/Raavi29/One-True-Friend">Code on GitHub</a> / <a href="post.html?p=one-true-friend-sap-hackfest">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit J">J</span>
+      <article class="card"><span class="tent" aria-label="Exhibit K">K</span>
         <h3>CyberShield</h3>
         <div class="res"><b>Advance Java course project, Semester 3</b>Team of three</div>
         <p>A campus portal for reporting security incidents. Students file reports, an analyst works through them, and every login attempt goes into an audit log. Passwords are salted and hashed, forms are protected against CSRF, and five wrong logins lock the account. Servlets, JSP, Hibernate and MySQL.</p>
@@ -414,93 +431,93 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
   <div class="wrap">
     <div class="sec-head"><h2>Everything else on the bench</h2><p class="sec-note">Labs, coursework and tools, smaller than the cases above.</p></div>
     <div class="exh">
-      <article class="card span2"><span class="tent" aria-label="Exhibit K">K</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit L">L</span>
         <h3>Nine security papers, rebuilt</h3>
         <div class="res"><b>Python, public data only</b>Paper reproductions</div>
         <p>Malware, ransomware, side channels, network intrusion, file forensics and system logs. Each report puts the paper's claims next to what came out, and adds one test the paper did not do.</p>
         <p>EMBER gave the same result as the paper. DeepLog reached its published score on some random starts and not on others, and one counting rule beat it. A ransomware check that reads only the first 256 bytes of a file missed 5 of 22 families it had never seen.</p>
         <p class="fine"><a href="https://github.com/Raavi29/paper-reproductions">Code and reports on GitHub</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit L">L</span>
+      <article class="card"><span class="tent" aria-label="Exhibit M">M</span>
         <h3>Network Intrusion Detection System</h3>
         <div class="res"><b>Python, rules and Isolation Forest</b>Solo project</div>
         <p>On recorded attacks from CSE-CIC-IDS2018, plain rules that count connections caught 8 of 9 and raised no false alarm on eight ordinary machines. The machine learning model missed most of them, and the note says why.</p>
         <p class="fine"><a href="https://github.com/Raavi29/Network-Intrusion-Detection-System">Code on GitHub</a> &middot; <a href="post.html?p=nids-isolation-forest-real-traffic">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit M">M</span>
+      <article class="card"><span class="tent" aria-label="Exhibit N">N</span>
         <h3>ACLs and network segmentation</h3>
         <div class="res"><b>Cisco Packet Tracer</b>HCLTech curriculum project</div>
         <p>Two LANs, two routers and one rule. A single PC loses HTTPS to the server and everything else keeps working.</p>
         <p class="fine"><a href="https://github.com/Raavi29/hcl-04-acl-network-segmentation">Configs on GitHub</a> &middot; <a href="post.html?p=hcl-04-acl-network-segmentation">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit N">N</span>
+      <article class="card"><span class="tent" aria-label="Exhibit O">O</span>
         <h3>KeyTrail</h3>
         <div class="res"><b>Research prototype</b>Separate from RansomGuard</div>
         <p>Login certificates that last minutes, tied to a security key and the laptop's TPM, with a trail that shows who did what. It runs in a lab with a software TPM and a software key.</p>
         <p class="fine">The lab experiments are done. Real hardware is next, and the code is not public yet.</p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit O">O</span>
+      <article class="card"><span class="tent" aria-label="Exhibit P">P</span>
         <h3>LAN attacks, read as evidence</h3>
         <div class="res"><b>ARP spoofing and rogue DHCP</b>HCLTech training</div>
         <p>Two ways to sit in the middle of a local network, both demonstrated in class. The reading of what each one leaves for an investigator is mine.</p>
         <p class="fine"><a href="post.html?p=arp-spoofing-what-it-leaves-behind">ARP note</a> &middot; <a href="post.html?p=rogue-dhcp-taking-the-gateway">DHCP note</a></p>
       </article>
-      <article class="card span2"><span class="tent" aria-label="Exhibit P">P</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit Q">Q</span>
         <h3>Agni-watch</h3>
         <div class="res"><b>Python, FastAPI, React, TypeScript</b>From a plan for the DevBhoomi hackathon</div>
         <p>A crisis hub for India. It reads official warnings and news in English and Hindi, works out what each one is about, joins the ones that describe the same event and puts them on a live map with the most serious first. An operator writes the rules for who gets told.</p>
         <p class="fine">On 68 real headlines it had not seen before, it sorted 64 correctly. It uses word lists and not a trained model, and it is not an official warning service. The code is private for now.</p>
         <p class="fine"><a href="post.html?p=agni-watch-crisis-hub">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit Q">Q</span>
+      <article class="card"><span class="tent" aria-label="Exhibit R">R</span>
         <h3>Apply or Skip</h3>
         <div class="res"><b>Python, FastAPI</b>Solo project</div>
         <p>Paste a job posting and it answers apply, consider or skip, and quotes the words that decided it. Then it drafts the documents from my own facts and flags anything that is not in them.</p>
         <p class="fine">It runs on my own computer and works without AI. The code is private for now.</p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit R">R</span>
+      <article class="card"><span class="tent" aria-label="Exhibit S">S</span>
         <h3>Malware analysis lab</h3>
         <div class="res"><b>REMnux and FlareVM</b>Built on my own desktop</div>
         <p>Two analysis machines on host-only networking, so a sample can reach the lab and not the internet.</p>
         <p class="fine"><a href="post.html?p=malware-analysis-lab">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit S">S</span>
+      <article class="card"><span class="tent" aria-label="Exhibit T">T</span>
         <h3>Power traces and Rowhammer</h3>
         <div class="res"><b>ChipWhisperer Nano, simulator</b>Practice work</div>
         <p>A first power trace that I could not trust, and a Rowhammer attack in simulation. The note says what went wrong and what I would check first next time.</p>
         <p class="fine"><a href="post.html?p=power-analysis-and-rowhammer-practice">Field note</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit T">T</span>
+      <article class="card"><span class="tent" aria-label="Exhibit U">U</span>
         <h3>LifeOS</h3>
         <div class="res"><b>FastAPI, SQLite, React</b>Solo project</div>
         <p>A student's whole week on one page, kept on my own machine with no account and no cloud. Tasks, deadlines, a wall calendar that refuses overlaps, study time, exams, applications and research, with search and backups.</p>
         <p class="fine"><a href="https://github.com/Raavi29/LifeOS">Code on GitHub</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit U">U</span>
+      <article class="card"><span class="tent" aria-label="Exhibit V">V</span>
         <h3>StudyHub</h3>
         <div class="res"><b>React, TypeScript, Express, SQLite</b>Solo project</div>
         <p>A study planner with accounts, courses, due dates, a seven-day view and a focus timer.</p>
         <p class="fine">The repository is private for now.</p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit V">V</span>
+      <article class="card"><span class="tent" aria-label="Exhibit W">W</span>
         <h3>File Cloakroom</h3>
         <div class="res"><b>Node, Express, SQLite</b>Solo project</div>
         <p>Hand in a file, get a ticket and a link. The file deletes itself after the time you picked.</p>
         <p class="fine"><a href="https://github.com/Raavi29/repo">Code on GitHub</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit W">W</span>
+      <article class="card"><span class="tent" aria-label="Exhibit X">X</span>
         <h3>Embedded systems lab</h3>
         <div class="res"><b>Arduino Uno, NodeMCU ESP8266</b>Semester 3 lab</div>
         <p>A traffic light, a washing machine controller and a soil moisture monitor on Wi-Fi. Each note ends with what I would fix.</p>
         <p class="fine"><a href="post.html?p=embedded-lab-traffic-light">Traffic light</a> &middot; <a href="post.html?p=embedded-lab-washing-machine">Washing machine</a> &middot; <a href="post.html?p=embedded-lab-smart-agriculture">Soil monitor</a></p>
       </article>
-      <article class="card"><span class="tent" aria-label="Exhibit X">X</span>
+      <article class="card"><span class="tent" aria-label="Exhibit Y">Y</span>
         <h3>Winter break practice</h3>
         <div class="res"><b>Tutedude courses</b>Still studying</div>
         <p>Worked course projects I am going through over the break. Python, Java, C++ and SQL first, then a PHP shop, a workout tracker in the MERN stack, a Solidity contract for recommendation letters, a neural network in plain NumPy, and two web apps that are vulnerable on purpose.</p>
         <p class="fine">The repository is private for now.</p>
       </article>
-      <article class="card span2"><span class="tent" aria-label="Exhibit Y">Y</span>
+      <article class="card span2"><span class="tent" aria-label="Exhibit Z">Z</span>
         <h3>Coursework</h3>
         <div class="res"><b>DBS Global University</b>B.Tech projects</div>
         <p>A web vulnerability scan with OWASP ZAP against DVWA, a practice site that is broken on purpose. We did it as a group of seven, and the scan was run again on one laptop in December 2026. Also a login and role-based access system in C++, and a university data management system in C.</p>
@@ -523,7 +540,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
     <div class="sec-head"><h2>Lab kit</h2></div>
     <div class="kit">
       <div><h4>Hardware</h4><p>ChipWhisperer Husky, PhyWhisperer USB, SPI analysis, USB forensics, Ghidra.</p></div>
-      <div><h4>Forensics and malware</h4><p>FlareVM and REMnux in a host-only home lab, Wireshark, Nmap. Cisco Defense Analyst pathway with Splunk.</p></div>
+      <div><h4>Forensics and malware</h4><p>FlareVM and REMnux in a host-only home lab, Wireshark, Nmap. Sleuth Kit, ddrescue and disk imaging, used on a real case. Cisco Defense Analyst pathway with Splunk.</p></div>
       <div><h4>Code</h4><p>Python, C, C++, Java, JavaScript. React and Node.js for web work. Linux and Git every day.</p></div>
     </div>
     <p class="sec-note" style="margin-top:28px">Also: Head of Sponsorships and licensing committee at TEDx DGU, Google Gemini Student Ambassador 2026, District Rank 1 at Vidyarthi Vigyan Manthan.</p>
@@ -767,7 +784,7 @@ input[type=range]{width:min(320px,100%);accent-color:var(--tent);height:28px}
   (function board() {
     const wrap = $("#boardwrap"), svg = $("#strings"); if (!wrap || !svg) return;
     const NS = "http://www.w3.org/2000/svg";
-    const threads = [{ cls: "hw", ids: ["c-tropic", "c-token"] }, { cls: "rw", ids: ["c-ijcaci", "c-guard"] }];
+    const threads = [{ cls: "hw", ids: ["c-tropic", "c-token"] }, { cls: "rw", ids: ["c-xret", "c-ijcaci"] }];
     function draw() {
       const br = wrap.getBoundingClientRect(); svg.setAttribute("viewBox", "0 0 " + br.width + " " + br.height); svg.setAttribute("width", br.width); svg.setAttribute("height", br.height);
       svg.textContent = "";

@@ -1,5 +1,18 @@
 [
   {
+    "slug": "xret-ransomware-hospital-response",
+    "title": "Xret ransomware at a hospital: what I recovered and what I could not prove",
+    "date": "2026-12-30",
+    "summary": "A real incident. Three databases rebuilt and verified, about 35 hours of entries lost, nothing decrypted, and a read-only rule that missed a disk.",
+    "tags": [
+      "dfir",
+      "ransomware",
+      "incident-response",
+      "recovery"
+    ],
+    "minutes": 6
+  },
+  {
     "slug": "semester-3-read-for-forensics",
     "title": "Semester 3, read by a future investigator",
     "date": "2026-12-24",
