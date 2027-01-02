@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parneet Kaur | Hardware security and digital forensics</title>
+<meta name="description" content="Parneet Kaur works on hardware security and digital forensics: secure element testing at IIT Bhilai, ransomware detection that preserves evidence, and reproductions of published security research. B.Tech CSE (Cybersecurity), DBS Global University.">
+<meta name="theme-color" content="#100d22">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raavi29.github.io/">
+<meta property="og:title" content="Parneet Kaur | Hardware security and digital forensics">
+<meta property="og:description" content="I test whether security claims hold up on real hardware and real incidents, and I write down what the evidence shows, including what failed.">
+<meta property="og:image" content="https://raavi29.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://raavi29.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100d22'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23a184ff'%3EPK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,100,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#100d22;--panel:#181433;--panel2:#1f1a40;--line:rgba(206,196,255,.15);--line2:rgba(206,196,255,.28);
+  --text:#efecfa;--muted:#aba5c9;--violet:#a184ff;--violet2:#c9b8ff;--lamp:#ffd23f;--red:#ff6b5a;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w:1120px;--gut:clamp(20px,4vw,40px)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:84px}
+body{color:var(--text);font:400 1.0625rem/1.65 var(--f);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--violet2);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lamp);color:#1a1200;padding:10px 14px;border-radius:6px;font-weight:700;z-index:100}
+.skip:focus{left:12px}
+.wrap{width:min(var(--w),100% - 2*var(--gut));margin:0 auto}
+p{max-width:68ch}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(16,13,34,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.mark{font-weight:800;font-stretch:125%;font-variation-settings:"wdth" 125;color:var(--text);text-decoration:none;letter-spacing:-.01em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 10px;border-radius:6px}
+.top nav a:hover{color:var(--text);background:var(--panel)}
+
+/* hero */
+.hero{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,64px)}
+.hero h1{font-weight:850;font-size:clamp(3rem,9.5vw,7.4rem);line-height:.9;letter-spacing:-.025em;font-variation-settings:"wdth" 125}
+.hero .role{margin-top:18px;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.25;font-weight:500;font-variation-settings:"wdth" 112;color:var(--violet2)}
+.hero .lede{margin-top:22px;font-size:clamp(1.08rem,1.6vw,1.22rem);color:var(--text);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;color:var(--muted);font-size:.97rem}
+.facts dt{position:absolute;left:-9999px}
+.facts dd{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .98rem/1 var(--f);padding:13px 18px;border-radius:8px;border:1px solid var(--line2);color:var(--text);text-decoration:none;background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--violet);color:#fff;background:var(--panel)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#120d2a}
+.btn.primary:hover{background:var(--violet2);border-color:var(--violet2);color:#120d2a}
+
+/* ledger: the one bold element */
+.ledger{margin-top:clamp(44px,7vw,72px);border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,var(--panel),rgba(24,20,51,.55));overflow:hidden}
+.ledger-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.ledger-head h2{font-size:1.2rem;font-weight:750;font-variation-settings:"wdth" 112}
+.ledger-head p{color:var(--muted);font-size:.95rem}
+.ledger table{width:100%;border-collapse:collapse}
+.ledger th{text-align:left;font-weight:600;font-size:.86rem;color:var(--muted);padding:12px 24px;border-bottom:1px solid var(--line)}
+.ledger td{padding:18px 24px;border-bottom:1px solid var(--line);vertical-align:top;font-size:1rem;line-height:1.5}
+.ledger tr:last-child td{border-bottom:0}
+.ledger td.claim{font-weight:600;width:34%}
+.ledger td.claim small{display:block;margin-top:4px;font-weight:400;color:var(--muted);font-size:.88rem}
+.ledger td.test{color:var(--muted);width:33%}
+.verdict{display:inline-block;font-weight:800;font-variation-settings:"wdth" 118;font-size:.92rem;padding:3px 9px;border-radius:5px;margin-bottom:6px}
+.verdict.held{background:rgba(161,132,255,.18);color:var(--violet2);box-shadow:inset 0 0 0 1px rgba(161,132,255,.45)}
+.verdict.failed{background:var(--lamp);color:#1d1500}
+.ledger td.out span.txt{display:block}
+
+/* sections */
+section.block{padding:clamp(56px,8vw,96px) 0 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1;font-weight:800;letter-spacing:-.015em;font-variation-settings:"wdth" 118}
+.sec-h p{color:var(--muted)}
+
+/* selected work */
+.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.case{grid-column:span 2;display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.case.lead{grid-column:span 3;padding:28px}
+.case h3{font-size:1.28rem;line-height:1.2;font-weight:750;font-variation-settings:"wdth" 108}
+.case.lead h3{font-size:1.5rem}
+.case .ctx{color:var(--violet2);font-size:.93rem;font-weight:500}
+.case p{color:var(--text)}
+.case ul{list-style:none;display:grid;gap:7px;color:var(--muted);font-size:.97rem}
+.case li{padding-left:16px;position:relative}
+.case li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--violet)}
+.case .note{color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600;font-size:.95rem}
+.case .links{margin-top:2px}
+
+/* experience timeline */
+.timeline{list-style:none;border-left:2px solid var(--line2);margin-left:6px}
+.timeline li{position:relative;padding:0 0 30px 28px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-7px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--violet)}
+.timeline .when{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+.timeline h3{font-size:1.15rem;font-weight:700;line-height:1.3;margin-top:2px}
+.timeline .org{color:var(--violet2);font-weight:500}
+.timeline p{margin-top:6px;color:var(--text)}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.9fr);gap:10px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:1.08rem;font-weight:700;line-height:1.3}
+.row .sub{color:var(--violet2);font-size:.93rem;margin-top:3px}
+.row p{color:var(--muted);font-size:.98rem}
+.row .links{align-content:start}
+
+/* writing */
+.paper{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:22px}
+.paper h3{font-size:1.15rem;font-weight:700;line-height:1.35}
+.paper .sub{color:var(--violet2);font-size:.93rem;margin:6px 0 10px}
+.paper p{color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.notes a.n{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.notes a.n:hover h3{color:var(--violet2)}
+.notes time{display:block;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.notes h3{font-size:1.02rem;font-weight:650;line-height:1.35;margin-top:2px}
+
+/* demo */
+.bench{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.demo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:12px}
+.demo-bar label{font-weight:600;display:flex;align-items:center;gap:10px}
+.demo-bar output{display:inline-block;min-width:3ch;color:var(--lamp);font-variant-numeric:tabular-nums}
+.demo-bar input[type=range]{width:min(320px,100%);accent-color:var(--violet)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#cpa{display:block;max-width:100%}
+.cpa-read{margin-top:10px;font-weight:600}
+.fine{margin-top:8px;color:var(--muted);font-size:.9rem}
+
+/* education + recognition */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.two h3{font-size:1.08rem;font-weight:700;margin-bottom:12px}
+.plain{list-style:none;display:grid;gap:12px}
+.plain li{color:var(--text)}
+.plain li span{display:block;color:var(--muted);font-size:.93rem}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px}
+.skills h3{font-size:1rem;font-weight:700;color:var(--violet2);margin-bottom:6px}
+.skills p{color:var(--text);font-size:.98rem}
+
+/* contact */
+.contact{margin:clamp(64px,9vw,110px) 0 0;padding:clamp(36px,5vw,56px);border-radius:16px;border:1px solid var(--line2);background:radial-gradient(120% 140% at 0% 0%,rgba(161,132,255,.22),transparent 60%),var(--panel)}
+.contact h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.02em;font-variation-settings:"wdth" 122}
+.contact p{margin-top:14px;color:var(--text)}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.92rem}
+
+@media (max-width:900px){
+  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case,.case.lead{grid-column:span 1}
+  .row{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .top nav a:not(.keep){display:none}
+  .work,.two,.notes,.skills{grid-template-columns:1fr}
+  .ledger thead{display:none}
+  .ledger tr{display:block;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .ledger tr:last-child{border-bottom:0}
+  .ledger td{display:block;padding:0;border:0;width:auto!important}
+  .ledger td+td{margin-top:8px}
+  .ledger-head{padding:18px 20px 14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#main">Parneet Kaur</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a class="keep" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<section class="hero" aria-labelledby="name">
+  <h1 id="name">Parneet Kaur</h1>
+  <p class="role">Hardware security and digital forensics</p>
+  <p class="lede">I test whether security claims hold up on real hardware and in real incidents, and I write down exactly what the evidence shows, including the tests that failed. Second-year B.Tech CSE (Cybersecurity) student, looking for a summer 2027 research internship.</p>
+  <dl class="facts">
+    <dt>Studying</dt><dd>B.Tech CSE (Cybersecurity), DBS Global University, 2025 to 2029</dd>
+    <dt>Research</dt><dd>Research Intern, IIT Bhilai, summer 2026</dd>
+    <dt>Based in</dt><dd>Dehradun, India</dd>
+  </dl>
+  <div class="actions">
+    <a class="btn primary" href="mailto:raavi29706@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/Raavi29">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/parneet-kaur-forensics">LinkedIn</a>
+  </div>
+
+  <div class="ledger" role="region" aria-labelledby="ledger-h">
+    <div class="ledger-head">
+      <h2 id="ledger-h">Claims I have tested</h2>
+      <p>Four from my own work. Two held and two did not.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">The claim</th><th scope="col">How I tested it</th><th scope="col">What came out</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="claim">A wrong PIN destroys one key slot, and the key survives until the slots run out<small>TROPIC01 secure element, IIT Bhilai</small></td>
+          <td class="test">Entered 11 wrong PINs on the devkit, then the right one, and captured the USB traffic</td>
+          <td class="out"><span class="verdict held">Held</span><span class="txt">The key came back on the twelfth attempt, as documented.</span></td>
+        </tr>
+        <tr>
+          <td class="claim">The vendor's host tools behave as documented<small>TROPIC01 secure element, IIT Bhilai</small></td>
+          <td class="test">Wrote a 37-test conformance suite and traced every failure layer by layer</td>
+          <td class="out"><span class="verdict failed">Failed</span><span class="txt">6 tests failed. They traced to 4 defects in lt-util and libtropic v0.3.1, not the chip.</span></td>
+        </tr>
+        <tr>
+          <td class="claim">An Isolation Forest can spot a denial-of-service flood<small>My own network intrusion detector</small></td>
+          <td class="test">Scored 2.3 million recorded flows from the public CIC-IDS2017 dataset</td>
+          <td class="out"><span class="verdict failed">Failed</span><span class="txt">It missed all 144,430 DoS Hulk flows. I published the result and added rules that do catch it.</span></td>
+        </tr>
+        <tr>
+          <td class="claim">Sealed evidence cannot be changed without the verifier noticing<small>RansomGuard, my ransomware detector</small></td>
+          <td class="test">Tried 13 different kinds of tampering on sealed evidence packages</td>
+          <td class="out"><span class="verdict held">Held</span><span class="txt">The verifier rejected all 13. It is my own test, not a proof, and a root attacker is still untested.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block" id="work" aria-labelledby="work-h">
+  <div class="sec-h">
+    <h2 id="work-h">Selected work</h2>
+    <p>Research, a detector I built, and the public checks I ran on other people's results.</p>
+  </div>
+  <div class="work">
+    <article class="case lead">
+      <h3>TROPIC01 secure element analysis</h3>
+      <p class="ctx">Research Intern, de.ci.phe.red Lab, IIT Bhilai, with Dr. Dhiman Saha. June to August 2026</p>
+      <p>A secure element is a chip built to keep keys safe. I checked Tropic Square's TROPIC01 devkit against its documentation, from the USB layer down to the key storage.</p>
+      <ul>
+        <li>Logged 62 findings with evidence. Most confirm documented behaviour, and none is a vulnerability in the chip</li>
+        <li>37-test conformance suite: 31 passed, 6 failed, and each failure was traced to its cause</li>
+        <li>Decompiled five functions of the STM32 bridge firmware in Ghidra and compared them with the public source</li>
+      </ul>
+      <p class="note">The code and the report belong to the lab, so there is no public repository.</p>
+      <div class="links"><a href="post.html?p=tropic01-secure-element-analysis">Read the write-up</a></div>
+    </article>
+
+    <article class="case lead">
+      <h3>RansomGuard</h3>
+      <p class="ctx">Solo research prototype, Linux. October to December 2026</p>
+      <p>Most ransomware detectors stop at an alert. RansomGuard freezes the suspect program, seals what it saw into a hash-chained evidence package that a separate host signs, and only then kills the program and restores the files.</p>
+      <ul>
+        <li>An eBPF sensor in the kernel names the process behind every file write</li>
+        <li>In a 101-run pilot it stopped all 47 synthetic attacks and restored every file</li>
+        <li>A harmless gpg job that encrypts many files still raises a false alarm, and that is open</li>
+      </ul>
+      <p class="note">Synthetic attacks only, on one cloud machine, so these are pilot numbers and not an accuracy claim.</p>
+      <div class="links"><a href="https://github.com/Raavi29/RansomGuard">Code</a><a href="post.html?p=ransomguard-architecture">Design notes</a></div>
+    </article>
+
+    <article class="case">
+      <h3>Nine security papers, rebuilt</h3>
+      <p class="ctx">Reproductions on public data, December 2026</p>
+      <p>Malware, ransomware, side channels, intrusion detection, file forensics and system logs. Each folder puts the paper's claims next to what came out, and adds one test the paper did not run.</p>
+      <ul>
+        <li>ASCAD: aligning the traces lets a classic attack find the key byte in about 300 traces, where the authors' CNN fails after 5,000</li>
+        <li>DeepLog: F1 swings from 0.83 to 0.96 with the random seed, and one counting rule scores 0.987</li>
+      </ul>
+      <div class="links"><a href="https://github.com/Raavi29/paper-reproductions">Code and reports</a></div>
+    </article>
+
+    <article class="case">
+      <h3>Network intrusion detection</h3>
+      <p class="ctx">Solo project, Python, scapy and scikit-learn</p>
+      <p>Simple per-sender rules run beside an Isolation Forest model, and both are measured on recorded attacks.</p>
+      <ul>
+        <li>On CSE-CIC-IDS2018 the rules caught 8 of 9 attacks, with no false alarm on 8 ordinary machines</li>
+        <li>The model alone is weak, and the repository documents why as a negative result</li>
+      </ul>
+      <div class="links"><a href="https://github.com/Raavi29/Network-Intrusion-Detection-System">Code</a><a href="post.html?p=nids-isolation-forest-real-traffic">Write-up</a></div>
+    </article>
+
+    <article class="case">
+      <h3>Hospital ransomware recovery</h3>
+      <p class="ctx">Incident response, December 2026</p>
+      <p>I worked on the response after ransomware locked a hospital's servers: read-only disk handling, imaging, and recovery of three databases from a copy that survived.</p>
+      <ul>
+        <li>All three passed DBCC CHECKDB and RESTORE VERIFYONLY</li>
+        <li>Nothing was decrypted, and about 35 hours of entries could not be recovered</li>
+      </ul>
+      <p class="note">The case is still open, so the hospital is not named.</p>
+      <div class="links"><a href="post.html?p=xret-ransomware-hospital-response">Case notes</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="experience" aria-labelledby="exp-h">
+  <div class="sec-h">
+    <h2 id="exp-h">Experience</h2>
+  </div>
+  <ol class="timeline" reversed>
+    <li>
+      <p class="when">November 2026 to now</p>
+      <h3>Gemini Student Ambassador <span class="org">Google</span></h3>
+    </li>
+    <li>
+      <p class="when">June to December 2026</p>
+      <h3>Open Source Intern <span class="org">VLED Lab, IIT Ropar</span></h3>
+      <p>Under Prof. Sudarshan Iyengar. Built The Missing Trophy, a detective game that teaches Python's sqlite3 module, including why parameterised queries stop SQL injection. It was merged into the course repository.</p>
+      <div class="links"><a href="https://github.com/vicharanashala/pybe/pull/193">Merged pull request</a></div>
+    </li>
+    <li>
+      <p class="when">June to August 2026</p>
+      <h3>Research Intern, Hardware Security <span class="org">de.ci.phe.red Lab, IIT Bhilai</span></h3>
+      <p>Under Dr. Dhiman Saha. Secure element testing on TROPIC01 and security testing of an industry USB token, plus practice work on power analysis with a ChipWhisperer and Rowhammer in simulation.</p>
+    </li>
+    <li>
+      <p class="when">March to October 2026</p>
+      <h3>Open Source Contributor <span class="org">OWASP Nettacker</span></h3>
+      <p>Merged pull request #1487: 17 pytest tests with full line coverage of the FTP and FTPS libraries, and a fix so the FTP connection always closes. I also proposed detection modules for two Fortinet CVEs, which were not merged.</p>
+      <div class="links"><a href="post.html?p=owasp-nettacker-contributions">What I sent and what was merged</a></div>
+    </li>
+    <li>
+      <p class="when">May to September 2026</p>
+      <h3>Contributor <span class="org">GirlScript Summer of Code</span></h3>
+    </li>
+  </ol>
+</section>
+
+<section class="block" id="teams" aria-labelledby="teams-h">
+  <div class="sec-h">
+    <h2 id="teams-h">Team projects</h2>
+    <p>Built with teams for hackathons and courses, then finished and documented afterwards.</p>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div><h3>GreenLight</h3><p class="sub">Smart India Hackathon 2025, national finalist</p></div>
+      <p>Traffic signals that set their own green time. In SUMO simulation, vehicles waited 5.9 s on average against 12.8 s with a fixed 30-second timer. I built the React dashboard and the simulations, and presented to the jury.</p>
+      <div class="links"><a href="https://github.com/Raavi29/SIH-2025">Code</a><a href="post.html?p=green-light-sih-2025">Write-up</a></div>
+    </div>
+    <div class="row">
+      <div><h3>One True Friend</h3><p class="sub">SAP HackFest 2026, North region grand finalist</p></div>
+      <p>Turns what a person writes about their life into skills and matches them to jobs, with a bias check and a stop for human review. SAP CAP and seven Fiori apps. I led the team.</p>
+      <div class="links"><a href="https://github.com/Raavi29/One-True-Friend">Code</a><a href="post.html?p=one-true-friend-sap-hackfest">Write-up</a></div>
+    </div>
+    <div class="row">
+      <div><h3>Saheli</h3><p class="sub" data-fact="saheli">CII Young Indians hackathon 2026, finalist</p></div>
+      <p>A Hindi and English web app that connects women who work from home with factory jobs and shop deliveries nearby, with voice commands. React, Express and SQLite. I led a team of five.</p>
+      <div class="links"><a href="https://github.com/Raavi29/saheli">Code</a><a href="post.html?p=saheli-yi-yuva-2026">Write-up</a></div>
+    </div>
+    <div class="row">
+      <div><h3>CyberShield</h3><p class="sub">Advance Java course project, team of three</p></div>
+      <p>A campus portal for reporting security incidents to an analyst. Salted PBKDF2 passwords, CSRF protection, account lockout and an audit log of every login. Servlets, JSP, Hibernate and MySQL.</p>
+      <div class="links"><a href="https://github.com/Raavi29/cybershield">Code</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="labs" aria-labelledby="labs-h">
+  <div class="sec-h">
+    <h2 id="labs-h">Labs and coursework</h2>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div><h3>Web vulnerability scan</h3><p class="sub">HCLTech Cyber Security project</p></div>
+      <p>An authenticated OWASP ZAP scan of a local DVWA lab. ZAP flagged 8 high-risk alert types, including SQL injection, XSS and command injection, with triage and fixes written up.</p>
+      <div class="links"><a href="https://github.com/Raavi29/dvwa-owasp-zap-vulnerability-scan">Reports</a></div>
+    </div>
+    <div class="row">
+      <div><h3>ACL network segmentation</h3><p class="sub">Cisco Packet Tracer, HCLTech</p></div>
+      <p>An extended ACL blocks HTTPS from one host to a server while everything else keeps working, with hit counters to prove which rule handled the traffic.</p>
+      <div class="links"><a href="https://github.com/Raavi29/hcl-04-acl-network-segmentation">Configs</a><a href="post.html?p=hcl-04-acl-network-segmentation">Write-up</a></div>
+    </div>
+    <div class="row">
+      <div><h3>LAN attacks, read as evidence</h3><p class="sub">HCLTech networks training</p></div>
+      <p>ARP spoofing and a rogue DHCP server, and what each leaves behind for an investigator.</p>
+      <div class="links"><a href="post.html?p=arp-spoofing-what-it-leaves-behind">ARP</a><a href="post.html?p=rogue-dhcp-taking-the-gateway">DHCP</a></div>
+    </div>
+    <div class="row">
+      <div><h3>Malware analysis lab</h3><p class="sub">FlareVM and REMnux</p></div>
+      <p>Two analysis machines on host-only networking, with clean snapshots, and a written list of what that isolation does not protect.</p>
+      <div class="links"><a href="post.html?p=malware-analysis-lab">Lab notes</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="writing" aria-labelledby="writing-h">
+  <div class="sec-h">
+    <h2 id="writing-h">Writing</h2>
+  </div>
+  <article class="paper" id="paper">
+    <h3>Towards Intelligent Ransomware Defence: A Computational-Intelligence-Driven Thematic Review of Detection, Forensics, and Recovery</h3>
+    <p class="sub">First author, with Prof. Merry KP. Accepted and presented at IJCACI 2026, in press with Springer</p>
+    <p>A thematic review of 14 studies from 2021 to 2025, screened from 87. The highest reported detection accuracies rest on datasets from before 2018 with fewer than ten ransomware families, and few papers say what evidence is left for an investigator.</p>
+    <div class="links" style="margin-top:10px"><a href="post.html?p=ransomware-review-ijcaci-2026">Summary</a></div>
+  </article>
+  <div class="notes" id="notelist" aria-label="Field notes">
+    <noscript><p>The field notes list needs JavaScript. Each note is at post.html?p= followed by its name.</p></noscript>
+  </div>
+</section>
+
+<section class="block" id="demo" aria-labelledby="demo-h">
+  <div class="sec-h">
+    <h2 id="demo-h">Recover a key from noise</h2>
+    <p>A simulated power-analysis attack, the technique I practise on a ChipWhisperer. Add power traces and watch the real key byte separate from 255 wrong guesses.</p>
+  </div>
+  <div class="bench">
+    <div class="demo-bar">
+      <label for="ntr">Traces <output id="ntrout" for="ntr">30</output></label>
+      <input type="range" id="ntr" min="5" max="400" value="30" aria-describedby="cpa-read">
+      <button class="btn primary" id="run" type="button">Run the attack</button>
+      <button class="btn" id="newkey" type="button">New secret key</button>
+    </div>
+    <p class="leg"><span><i style="background:#ffd23f"></i>Real key byte</span><span><i style="background:#ff5a4a"></i>Best guess</span><span><i style="background:rgba(160,190,255,.45)"></i>Other guesses</span></p>
+    <canvas id="cpa" role="img" aria-label="Bar chart of correlation for each of the 256 key byte guesses. The real key byte is highlighted in yellow."></canvas>
+    <p class="cpa-read" id="cpa-read" aria-live="polite"></p>
+    <p class="fine">Each bar is one of the 256 possible key bytes, and its height is how well that guess matches the simulated power readings: the Hamming weight of an AES S-box output plus noise. No data from any real device is used.</p>
+  </div>
+</section>
+
+<section class="block" id="skills" aria-labelledby="skills-h">
+  <div class="sec-h"><h2 id="skills-h">Tools I use</h2></div>
+  <div class="skills">
+    <div><h3>Hardware</h3><p>Ghidra, USB capture with Wireshark and usbmon, SPI testing, ChipWhisperer, OpenSSL and PC/SC</p></div>
+    <div><h3>Forensics and response</h3><p>Disk imaging with ddrescue, Sleuth Kit, SHA-256 verification, FlareVM, REMnux, Splunk</p></div>
+    <div><h3>Detection</h3><p>eBPF with bpftrace, scapy, scikit-learn, Wireshark, Nmap, OWASP ZAP</p></div>
+    <div><h3>Languages</h3><p>Python, C, C++, Java, JavaScript, SQL</p></div>
+    <div><h3>Systems</h3><p>Linux, Git, Docker, Cisco IOS</p></div>
+    <div><h3>Web</h3><p>React, Node.js and Express, FastAPI, Java Servlets and JSP</p></div>
+  </div>
+</section>
+
+<section class="block" id="education" aria-labelledby="edu-h">
+  <div class="sec-h"><h2 id="edu-h">Education and recognition</h2></div>
+  <div class="two">
+    <div>
+      <h3>Education</h3>
+      <ul class="plain">
+        <li>B.Tech, Computer Science and Engineering, Cyber Security specialisation with HCLTech<span>DBS Global University, Dehradun. 2025 to 2029. CGPA 8.58 out of 10 after two semesters</span></li>
+        <li>ISC (Class XII) 95%, ICSE (Class X) 97%<span>Sacred Heart School, Moga. 2025</span></li>
+      </ul>
+      <h3 style="margin-top:28px">Certificates</h3>
+      <ul class="plain">
+        <li>Cybersecurity Defense Analyst pathway<span>Cisco Networking Academy, 2026</span></li>
+        <li>Edge AI Bootcamp<span>Arduino, 2026</span></li>
+        <li>Yes She Hacks CTF<span>Black Byt3, 2026</span></li>
+        <li><a href="certificates/iit-bhilai-internship-certificate.jpg">Internship certificate</a><span>IIT Bhilai, 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Recognition</h3>
+      <ul class="plain">
+        <li>National finalist, Smart India Hackathon 2025<span>GreenLight, finals at IIIT Dharwad</span></li>
+        <li>Grand finalist, SAP HackFest 2026, North region<span>One True Friend, team lead</span></li>
+        <li data-fact="saheli-honor">Finalist, CII Young Indians hackathon 2026<span>Saheli, team lead</span></li>
+        <li><a href="certificates/qcec-2023-silver-award.jpg">Silver Award, Queen's Commonwealth Essay Competition 2023</a><span>The Royal Commonwealth Society</span></li>
+        <li><a href="certificates/vvm-2023-24-first-in-district.jpg">First in Moga district, Vidyarthi Vigyan Manthan 2023-24</a><span>National science talent search</span></li>
+      </ul>
+      <h3 style="margin-top:28px">Also</h3>
+      <ul class="plain">
+        <li>Head of Sponsorships, TEDx DGU</li>
+        <li>GeeksforGeeks Campus Mantri, 2026</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Looking for a summer 2027 research internship</h2>
+  <p>In hardware security, malware analysis or digital forensics. I would also like to hear from anyone who can tell me where my work is weak.</p>
+  <div class="actions">
+    <a class="btn primary" href="mailto:raavi29706@gmail.com">raavi29706@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/parneet-kaur-forensics">LinkedIn</a>
+    <a class="btn" href="https://github.com/Raavi29">GitHub</a>
+    <a class="btn" href="https://leetcode.com/u/Raavi29/">LeetCode</a>
+  </div>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap">Parneet Kaur. Updated January 2027.</div></footer>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mulberry32 = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  /* ---------- Power analysis demo (simulated) ---------- */
+  (function () {
+    const cvs = $("#cpa"); if (!cvs) return;
+    const g2 = cvs.getContext("2d");
+    const slider = $("#ntr"), out = $("#ntrout"), read = $("#cpa-read"), runBtn = $("#run"), keyBtn = $("#newkey");
+    const rotl = (x, n) => ((x << n) | (x >> (8 - n))) & 0xff;
+    const SB = new Uint8Array(256);
+    (function () {
+      let p = 1, q = 1;
+      do {
+        p = (p ^ (p << 1) ^ ((p & 0x80) ? 0x11b : 0)) & 0xff;
+        q = (q ^ (q << 1)) & 0xff; q = (q ^ (q << 2)) & 0xff; q = (q ^ (q << 4)) & 0xff;
+        if (q & 0x80) q ^= 0x09;
+        q &= 0xff;
+        SB[p] = (q ^ rotl(q, 1) ^ rotl(q, 2) ^ rotl(q, 3) ^ rotl(q, 4)) ^ 0x63;
+      } while (p !== 1);
+      SB[0] = 0x63;
+    })();
+    const HW = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) { let c = 0, x = i; while (x) { c += x & 1; x >>= 1; } HW[i] = c; }
+    const NMAX = 400, SIGMA = 3.5;
+    let seed = 20261121, key = 0, P = [], Lk = [], dpr2 = 1, runId = 0;
+    const hex = (v) => "0x" + v.toString(16).toUpperCase().padStart(2, "0");
+    function gen() {
+      const r = mulberry32(seed);
+      key = Math.floor(r() * 256); P = []; Lk = [];
+      const gauss = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307 * r()); };
+      for (let i = 0; i < NMAX; i++) { const p = Math.floor(r() * 256); P.push(p); Lk.push(HW[SB[p ^ key]] + SIGMA * gauss()); }
+    }
+    function corr(n) {
+      let lm = 0; for (let i = 0; i < n; i++) lm += Lk[i]; lm /= n;
+      let dl = 0; for (let i = 0; i < n; i++) dl += (Lk[i] - lm) * (Lk[i] - lm);
+      const res = new Float64Array(256), h = new Float64Array(n);
+      for (let g = 0; g < 256; g++) {
+        let sh = 0; for (let i = 0; i < n; i++) { h[i] = HW[SB[P[i] ^ g]]; sh += h[i]; }
+        const hm = sh / n; let num = 0, dh = 0;
+        for (let i = 0; i < n; i++) { const a = h[i] - hm; num += a * (Lk[i] - lm); dh += a * a; }
+        res[g] = Math.abs(num / Math.sqrt((dh * dl) || 1));
+      }
+      return res;
+    }
+    function size() {
+      const w = cvs.parentElement.clientWidth - (cvs.parentElement.clientWidth < 640 ? 32 : 48), h = w < 560 ? 230 : 300;
+      dpr2 = Math.min(2, devicePixelRatio || 1);
+      cvs.style.width = w + "px"; cvs.style.height = h + "px"; cvs.width = Math.round(w * dpr2); cvs.height = Math.round(h * dpr2);
+    }
+    function draw() {
+      const n = +slider.value; out.textContent = n;
+      const res = corr(n); let best = 0, rank = 1;
+      for (let g = 1; g < 256; g++) if (res[g] > res[best]) best = g;
+      for (let g = 0; g < 256; g++) if (res[g] > res[key]) rank++;
+      const W2 = cvs.width / dpr2, H2 = cvs.height / dpr2;
+      g2.setTransform(dpr2, 0, 0, dpr2, 0, 0); g2.clearRect(0, 0, W2, H2);
+      const L = 40, B = 28, T = 22, Rr = 8, pw = W2 - L - Rr, ph = H2 - B - T, bw = pw / 256;
+      let mx = 0; for (let g = 0; g < 256; g++) if (res[g] > mx) mx = res[g];
+      const max = Math.max(.4, mx * 1.15);
+      g2.font = "11px Archivo, sans-serif"; g2.textAlign = "right"; g2.textBaseline = "middle";
+      for (let t = 0; t <= max + 1e-9; t += .1) {
+        const y = T + ph - (t / max) * ph;
+        g2.strokeStyle = "rgba(201,178,255,.13)"; g2.beginPath(); g2.moveTo(L, y); g2.lineTo(L + pw, y); g2.stroke();
+        g2.fillStyle = "rgba(220,215,250,.62)"; g2.fillText(t.toFixed(1), L - 8, y);
+      }
+      for (let g = 0; g < 256; g++) {
+        const hgt = (res[g] / max) * ph;
+        g2.fillStyle = g === key ? "#ffd23f" : (g === best ? "#ff5a4a" : "rgba(160,190,255,.45)");
+        g2.fillRect(L + g * bw, T + ph - hgt, Math.max(1, bw - .5), hgt);
+      }
+      g2.textAlign = "center"; g2.textBaseline = "top"; g2.fillStyle = "rgba(220,215,250,.62)";
+      [["00", 0], ["40", 64], ["80", 128], ["C0", 192], ["FF", 255]].forEach((a) => g2.fillText("0x" + a[0], L + a[1] * bw + bw / 2, T + ph + 8));
+      g2.textBaseline = "bottom";
+      const lab = (g, txt, col) => {
+        const x = Math.min(L + pw - 36, Math.max(L + 36, L + g * bw + bw / 2)), y = T + ph - (res[g] / max) * ph - 4;
+        g2.fillStyle = col; g2.fillText(txt, x, Math.max(14, y));
+      };
+      g2.font = "700 12px Archivo, sans-serif";
+      if (best !== key) lab(best, "guess " + hex(best), "#ff5a4a");
+      lab(key, "key " + hex(key), "#ffd23f");
+      read.textContent = best === key
+        ? "With " + n + " traces the top guess is " + hex(best) + ", which is the real key byte. Recovered."
+        : "With " + n + " traces the top guess is " + hex(best) + ", but the real key byte is " + hex(key) + ", ranked " + rank + " of 256. Add traces.";
+    }
+    slider.addEventListener("input", () => { runId++; draw(); });
+    keyBtn.addEventListener("click", () => { runId++; seed += 7919; gen(); slider.value = 10; draw(); });
+    runBtn.addEventListener("click", () => {
+      const id = ++runId;
+      if (reduce) { slider.value = NMAX; draw(); return; }
+      const a = performance.now(), from = 5, dur = 5500; slider.value = from;
+      const step = (now) => {
+        if (id !== runId) return;
+        const p = clamp((now - a) / dur, 0, 1);
+        slider.value = Math.round(from + (NMAX - from) * (1 - Math.pow(1 - p, 2))); draw();
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    let rz2; addEventListener("resize", () => { clearTimeout(rz2); rz2 = setTimeout(() => { size(); draw(); }, 120); });
+    gen(); size(); draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  })();
+
+  /* ---------- Field notes (posts/posts.json) ---------- */
+  (function notes() {
+    const box = $("#notelist"); if (!box) return;
+    // shown elsewhere on the page, or not ready to be listed yet
+    const skip = new Set(["ransomware-review-ijcaci-2026", "404-stalker-not-found"]);
+    fetch("posts/posts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((list) => {
+      if (!Array.isArray(list) || !list.length) return;
+      list.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      list.forEach((p) => {
+        if (!p || !p.slug || !p.title || skip.has(p.slug)) return;
+        const a = document.createElement("a"); a.className = "n"; a.href = "post.html?p=" + encodeURIComponent(p.slug);
+        if (p.date) { const t = document.createElement("time"); t.dateTime = p.date; const dt = new Date(p.date + "T00:00:00"); t.textContent = isNaN(dt) ? p.date : dt.toLocaleDateString("en-GB", { month: "long", year: "numeric" }); a.appendChild(t); }
+        const h = document.createElement("h3"); h.textContent = p.title; a.appendChild(h);
+        box.appendChild(a);
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>
