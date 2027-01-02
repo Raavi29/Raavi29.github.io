@@ -124,6 +124,7 @@ section.block{padding:clamp(56px,8vw,96px) 0 0}
 .notes a.n{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
 .notes a.n:hover h3{color:var(--violet2)}
 .notes time{display:block;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.more-notes{margin-top:20px}
 .notes h3{font-size:1.02rem;font-weight:650;line-height:1.35;margin-top:2px}
 
 /* demo */
@@ -610,6 +611,14 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.92rem}
         const h = document.createElement("h3"); h.textContent = p.title; a.appendChild(h);
         box.appendChild(a);
       });
+      const items = box.querySelectorAll("a.n"), keep = 8;
+      if (items.length > keep) {
+        items.forEach((el, i) => { if (i >= keep) el.hidden = true; });
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn more-notes";
+        b.textContent = "Show all " + items.length + " notes";
+        b.addEventListener("click", () => { items.forEach((el) => { el.hidden = false; }); b.remove(); items[keep].querySelector("h3").setAttribute("tabindex", "-1"); items[keep].focus(); });
+        box.after(b);
+      }
     });
   })();
 })();
